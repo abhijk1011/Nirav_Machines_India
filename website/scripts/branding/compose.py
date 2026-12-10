@@ -242,5 +242,6 @@ def process(key):
     print(key, how, (W, H), 'cut', big.size, flush=True)
 
 
-for k in KEYS:
-    process(k)
+if __name__ == '__main__':
+    for k in KEYS:
+        process(k)

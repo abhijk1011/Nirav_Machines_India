@@ -604,8 +604,8 @@
   "kind": "cutout"
  },
  "2025_09_pitch-control-tapping-machine-1": {
-  "cut": false,
-  "kind": "photo"
+  "cut": true,
+  "kind": "cutout"
  },
  "2025_09_pitch-control-tapping-machine-2": {
   "cut": true,
@@ -816,8 +816,8 @@
   "kind": "photo"
  },
  "2025_12_fiber-laser-making-machine-1": {
-  "cut": false,
-  "kind": "photo"
+  "cut": true,
+  "kind": "cutout"
  },
  "2025_12_fiber-laser-making-machine-parts-2": {
   "cut": false,
@@ -828,8 +828,8 @@
   "kind": "photo"
  },
  "2025_12_fiber-laser-welding-machine11": {
-  "cut": false,
-  "kind": "photo"
+  "cut": true,
+  "kind": "cutout"
  },
  "2025_12_fiber-laser-welding-machine22": {
   "cut": false,
