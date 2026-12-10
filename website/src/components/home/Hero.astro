@@ -2,12 +2,12 @@
 import Icon from '../Icon.astro';
 import NMark from '../NMark.astro';
 
-const slides = [
-  { key: 'hero-press-brake', label: 'Sheet metal', alt: 'Operator bending a steel sheet on a press brake' },
-  { key: 'hero-laser', label: 'Laser cutting', alt: 'Fibre laser head cutting steel with a shower of sparks' },
-  { key: 'hero-automation', label: 'Automation', alt: 'Robotic arms welding on a modern production line' },
+// Chapters of the hero video (seconds). The tabs follow the video and jump to these points.
+const chapters = [
+  { label: 'Laser cutting', start: 0 },
+  { label: 'Bending', start: 1.92 },
+  { label: 'Finished parts', start: 4.46 },
 ];
-const src = (k: string, w: number) => `/images/site/${k}-${w}.webp`;
 ---
 <!-- Preloader: shown once per session; skipped for reduced motion -->
 <div class="preloader" data-preloader aria-hidden="true">
@@ -21,18 +21,18 @@ const src = (k: string, w: number) => `/images/site/${k}-${w}.webp`;
 
 <section class="hero" data-hero aria-label="Introduction">
   <div class="hero-media">
-    {slides.map((s, i) => (
-      <div class:list={['hero-slide', { active: i === 0 }]} data-slide>
-        <img
-          src={src(s.key, 1600)}
-          srcset={`${src(s.key, 960)} 960w, ${src(s.key, 1600)} 1600w, ${src(s.key, 2400)} 2400w`}
-          sizes="100vw" alt={s.alt} width="2400" height="1350"
-          loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async"
-        />
-      </div>
-    ))}
+    <img
+      class="hero-poster" data-hero-poster
+      src="/video/hero-poster-1920.webp" srcset="/video/hero-poster-960.webp 960w, /video/hero-poster-1920.webp 1920w"
+      sizes="100vw" alt="Fibre laser cutting a steel sheet, then a press brake bending it into finished parts" width="1920" height="1080"
+      fetchpriority="high" decoding="async"
+    />
+    <video
+      class="hero-video" data-hero-video muted playsinline loop preload="none" aria-hidden="true"
+      disablepictureinpicture disableremoteplayback
+      data-src-lg="/video/hero-1080.mp4" data-src-sm="/video/hero-720.mp4"
+    ></video>
   </div>
-  <canvas class="hero-sparks" data-sparks aria-hidden="true"></canvas>
   <div class="hero-shade" aria-hidden="true"></div>
 
   <div class="hero-lines" aria-hidden="true">
@@ -45,7 +45,7 @@ const src = (k: string, w: number) => `/images/site/${k}-${w}.webp`;
   <div class="container hero-inner">
     <div class="hero-meta hero-in" style="--d:.1s">
       <span class="eyebrow">Since 1998 · Vasai, Maharashtra</span>
-      <span class="hero-count mono"><span data-hero-num>01</span> / 0{slides.length}</span>
+      <span class="hero-count mono"><span data-hero-num>01</span> / 0{chapters.length}</span>
     </div>
 
     <div class="hero-main">
@@ -63,10 +63,10 @@ const src = (k: string, w: number) => `/images/site/${k}-${w}.webp`;
     </div>
 
     <div class="hero-foot hero-in" style="--d:.55s">
-      <div class="hero-tabs" role="tablist" aria-label="Hero images">
-        {slides.map((s, i) => (
-          <button class:list={['hero-tab', { active: i === 0 }]} role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-tab={i}>
-            <span class="mono">0{i + 1}</span> {s.label}
+      <div class="hero-tabs" aria-label="Video chapters">
+        {chapters.map((c, i) => (
+          <button type="button" class:list={['hero-tab', { active: i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'} data-tab={i} data-start={c.start}>
+            <span class="mono">0{i + 1}</span> {c.label}
             <span class="hero-bar"><span></span></span>
           </button>
         ))}
@@ -108,19 +108,17 @@ const src = (k: string, w: number) => `/images/site/${k}-${w}.webp`;
 
   /* ---------------- hero ---------------- */
   .hero { position: relative; min-height: max(640px, 100svh); color: var(--white); background: var(--ink); overflow: hidden; isolation: isolate; display: flex; }
-  .hero-media, .hero-slide, .hero-sparks, .hero-shade { position: absolute; inset: 0; }
+  .hero-media, .hero-shade { position: absolute; inset: 0; }
   .hero-media { z-index: -3; }
-  .hero-slide { opacity: 0; transition: opacity 1.4s var(--ease-io); }
-  .hero-slide.active { opacity: 1; }
-  .hero-slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); transition: transform 8s linear; }
-  .hero-slide.active img { transform: scale(1); }
-  .hero-sparks { z-index: -2; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; }
+  .hero-poster, .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-video { opacity: 0; transition: opacity .9s var(--ease-io); }
+  .hero-video.on { opacity: 1; }
   .hero-shade { z-index: -1; background:
-    linear-gradient(180deg, rgba(8,9,10,.7) 0%, rgba(8,9,10,.1) 28%, rgba(8,9,10,.15) 50%, rgba(8,9,10,.88) 100%),
-    linear-gradient(90deg, rgba(8,9,10,.55) 0%, transparent 55%); }
+    linear-gradient(180deg, rgba(8,9,10,.72) 0%, rgba(8,9,10,.3) 26%, rgba(8,9,10,.42) 52%, rgba(8,9,10,.92) 100%),
+    linear-gradient(90deg, rgba(8,9,10,.55) 0%, transparent 50%, rgba(8,9,10,.35) 100%); }
   .hero-lines .hl-v { left: calc(50% + 2rem); }
 
-  .hero-inner { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(2rem, 1rem + 3vw, 3.5rem); padding-top: calc(var(--header-h) + 5rem); padding-bottom: 2rem; min-height: inherit; }
+  .hero-inner { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(2rem, 1rem + 3vw, 3.5rem); padding-top: calc(var(--header-h) + 7.5rem); padding-bottom: 2rem; min-height: inherit; }
   .hero-meta { position: absolute; top: calc(var(--header-h) + 4.5rem); left: var(--gutter); right: var(--gutter); display: flex; justify-content: space-between; align-items: center; }
   .hero-meta .eyebrow { color: rgba(255,255,255,.8); }
   .hero-count { color: rgba(255,255,255,.7); font-size: var(--fs-sm); }
@@ -143,10 +141,7 @@ const src = (k: string, w: number) => `/images/site/${k}-${w}.webp`;
   .hero-tab .mono { font-size: .75rem; }
   .hero-tab.active, .hero-tab:hover { color: var(--white); }
   .hero-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255,255,255,.18); overflow: hidden; border-radius: 2px; }
-  .hero-bar span { position: absolute; inset: 0; background: var(--white); transform: scaleX(0); transform-origin: left; }
-  .hero-tab.active .hero-bar span { animation: bar var(--dur, 6.5s) linear forwards; }
-  .hero.paused .hero-tab.active .hero-bar span { animation-play-state: paused; }
-  @keyframes bar { to { transform: scaleX(1); } }
+  .hero-bar span { position: absolute; inset: 0; background: var(--white); transform: scaleX(var(--p, 0)); transform-origin: left; }
   .hero-scroll { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); transition: background-color .3s, color .3s; flex: none; }
   .hero-scroll:hover { background: var(--white); color: var(--ink); }
   .hero-scroll :global(svg) { width: 20px; height: 20px; animation: nudge 2.4s var(--ease) infinite; }
@@ -159,8 +154,11 @@ const src = (k: string, w: number) => `/images/site/${k}-${w}.webp`;
     .hero-tab:not(.active) { font-size: 0; gap: 0; }
     .hero-tab:not(.active) .mono { font-size: .75rem; }
   }
+  @media (max-width: 420px) {
+    .hero-count { display: none; }
+    .hero-meta .eyebrow { white-space: nowrap; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .hero-slide img, .hero-slide.active img { transform: none; transition: none; }
     .hero-scroll :global(svg) { animation: none; }
   }
 </style>

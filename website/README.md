@@ -28,6 +28,7 @@ npm run preview   # serves dist/
 | Home page sections | `src/components/home/` |
 | Product images (360/600/1000 px WebP, plus transparent `-cut` versions) | `public/images/p/` |
 | Category, hero and section photos | `public/images/site/` |
+| Hero video (1080p desktop, 720p phones) and its poster frame; chapter times are in `src/components/home/Hero.astro` | `public/video/` |
 | Logo, favicon, social share image | `public/images/brand/`, `public/favicon*`, `public/images/og/` |
 
 ### Adding a blog post or article
