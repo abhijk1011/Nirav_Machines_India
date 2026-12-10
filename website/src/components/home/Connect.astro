@@ -1,0 +1,58 @@
+---
+import Icon from '../Icon.astro';
+import ContactForm from '../ContactForm.astro';
+import FaqList from '../FaqList.astro';
+import { company, faqs } from '../../data/site.js';
+const top = [faqs[1].items[0], faqs[1].items[1], faqs[2].items[0], faqs[1].items[2], faqs[2].items[2]];
+---
+<section class="section faq-sec" aria-labelledby="faq-title">
+  <div class="container faq-grid">
+    <div class="faq-side">
+      <p class="eyebrow reveal">FAQs</p>
+      <h2 class="h-1 reveal" id="faq-title" style="--d:.05s">Questions we<br />hear every day</h2>
+      <a href="/faq/" class="btn reveal" style="--d:.1s"><span class="btn-label">All FAQs</span><span class="btn-dot"><Icon name="arrow-right" /></span></a>
+    </div>
+    <div class="reveal" style="--d:.1s"><FaqList items={top} /></div>
+  </div>
+</section>
+
+<section class="connect" id="connect" aria-labelledby="connect-title">
+  <div class="connect-bg" aria-hidden="true">
+    <img src="/images/site/connect-1600.webp" srcset="/images/site/connect-960.webp 960w, /images/site/connect-1600.webp 1600w, /images/site/connect-2400.webp 2400w" sizes="100vw" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+  </div>
+  <div class="container connect-grid">
+    <div class="connect-text">
+      <p class="eyebrow on-dark reveal">Let's connect</p>
+      <h2 class="h-display reveal" id="connect-title" style="--d:.05s">Tell us about<br />your next job.</h2>
+      <p class="lead reveal" style="--d:.1s">Share what you make and we'll suggest the right machine — with a clear quotation and no obligation.</p>
+      <ul class="connect-list reveal" style="--d:.15s">
+        <li><Icon name="phone" /><span><a href={company.phones[0].href}>{company.phones[0].label}</a> · <a href={company.phones[1].href}>{company.phones[1].label}</a></span></li>
+        <li><Icon name="mail" /><a href={`mailto:${company.emails[0]}`}>{company.emails[0]}</a></li>
+        <li><Icon name="pin" /><a href={company.address.map} target="_blank" rel="noopener">{company.address.lines.slice(0, 3).join(', ')}</a></li>
+        <li><Icon name="clock" /><span>{company.hours[0].days}, {company.hours[0].time}</span></li>
+      </ul>
+    </div>
+    <div class="connect-card reveal" style="--d:.1s">
+      <h3 class="h-3">Send us a message</h3>
+      <ContactForm compact />
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-grid { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(2rem, 5vw, 6rem); align-items: start; }
+  .faq-side { display: grid; gap: 1.5rem; justify-items: start; position: sticky; top: calc(var(--header-h) + 2rem); }
+  .connect { position: relative; color: var(--white); background: var(--ink); padding-block: clamp(5rem, 4rem + 6vw, 10rem); overflow: hidden; isolation: isolate; }
+  .connect-bg { position: absolute; inset: 0; z-index: -1; }
+  .connect-bg img { width: 100%; height: 100%; object-fit: cover; }
+  .connect-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,9,10,.92) 0%, rgba(8,9,10,.7) 45%, rgba(8,9,10,.45) 100%); }
+  .connect-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: clamp(2.5rem, 5vw, 6rem); align-items: center; }
+  .connect-text { display: grid; gap: 1.5rem; }
+  .connect-text .lead { color: rgba(255,255,255,.8); max-width: 44ch; }
+  .connect-list { list-style: none; display: grid; gap: .9rem; margin-top: 1rem; font-size: var(--fs-sm); color: rgba(255,255,255,.85); }
+  .connect-list li { display: flex; gap: .8rem; align-items: flex-start; }
+  .connect-list :global(svg) { width: 18px; height: 18px; margin-top: 2px; color: var(--steel-2); flex: none; }
+  .connect-list a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+  .connect-card { background: var(--white); color: var(--ink); border-radius: var(--r-lg); padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); box-shadow: var(--shadow-lg); display: grid; gap: 1.5rem; }
+  @media (max-width: 1000px) { .faq-grid, .connect-grid { grid-template-columns: 1fr; } .faq-side { position: static; } }
+</style>

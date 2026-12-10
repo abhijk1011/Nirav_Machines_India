@@ -1,0 +1,79 @@
+---
+import Icon from '../Icon.astro';
+import NMark from '../NMark.astro';
+import { counts, getProduct, mainImage, cut } from '../../lib/catalog.js';
+import { company } from '../../data/site.js';
+const lathe = getProduct('universal-lathe-machine');
+---
+<section class="section intro" id="intro">
+  <div class="container">
+    <div class="intro-head">
+      <p class="eyebrow reveal">Based in Vasai, Maharashtra</p>
+      <p class="intro-text tone-split reveal" style="--d:.08s">
+        For more than three decades we have helped Indian workshops choose, install and run the right machines.
+        <span>From power presses and press brakes to lathes, lasers and compressors — one partner for the whole shop floor.</span>
+      </p>
+    </div>
+
+    <div class="intro-cards">
+      <a href="/about/" class="ic ic-red notch-card reveal" style="--d:.05s">
+        <span class="notch"><span class="circle-btn dark-btn"><Icon name="arrow-ne" class="arrow-ne" /></span></span>
+        <NMark class="ic-mark" mono />
+        <span class="ic-label">Our journey</span>
+        <span class="ic-big">Since<br />{company.since}</span>
+        <span class="ic-text">A family business grown on referrals from satisfied customers — now serving workshops across India.</span>
+      </a>
+
+      <a href="/products/sheet-metal/" class="ic ic-photo notch-card reveal" style="--d:.15s">
+        <span class="notch"><span class="circle-btn dark-btn"><Icon name="arrow-ne" class="arrow-ne" /></span></span>
+        <img src="/images/site/cat-welding-960.webp" srcset="/images/site/cat-welding-480.webp 480w, /images/site/cat-welding-960.webp 960w" sizes="(min-width: 1000px) 33vw, 92vw" alt="Welder at work with sparks flying" width="960" height="640" loading="lazy" decoding="async" />
+        <span class="ic-photo-text">
+          <span class="ic-label">Shop-floor proven</span>
+          <span class="ic-title">Built for heavy-duty, everyday production</span>
+        </span>
+      </a>
+
+      <a href="/products/" class="ic ic-stats notch-card dot-grid reveal" style="--d:.25s">
+        <span class="notch"><span class="circle-btn dark-btn"><Icon name="arrow-ne" class="arrow-ne" /></span></span>
+        <span class="ic-label">The range</span>
+        <img class="ic-machine" src={cut(mainImage(lathe))} alt="" width="600" height="600" loading="lazy" decoding="async" />
+        <span class="ic-stat-list">
+          <span><strong>{counts.products}</strong> machines</span>
+          <span><strong>{counts.mains}</strong> categories</span>
+          <span><strong>{company.brands.length}</strong> brands — {company.brands.join(', ')}</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro-head { display: grid; gap: 1.5rem 3rem; grid-template-columns: minmax(180px, .5fr) 1.5fr; align-items: start; margin-bottom: clamp(3rem, 2rem + 3vw, 5rem); }
+  .intro-text { font-size: clamp(1.5rem, 1rem + 1.8vw, 2.75rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.18; text-wrap: pretty; }
+  .intro-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, .6rem + 1vw, 1.5rem); }
+  .ic { --notch-bg: var(--white); display: flex; flex-direction: column; min-height: clamp(340px, 30vw, 440px); padding: 1.75rem; border-radius: var(--r-lg); }
+  .ic-label { font-size: var(--fs-sm); font-weight: 500; }
+  .ic-red { background: var(--red); color: var(--white); }
+  .ic-red .ic-mark { position: absolute; right: -30px; bottom: -40px; width: 260px; color: rgba(0,0,0,.09); transition: transform .8s var(--ease); }
+  .ic-red:hover .ic-mark { transform: translate(-8px, -8px) rotate(-4deg); }
+  .ic-big { margin-top: auto; font-size: clamp(3rem, 2rem + 3vw, 5.5rem); font-weight: 600; letter-spacing: -0.06em; line-height: .9; }
+  .ic-text { margin-top: 1.25rem; font-size: var(--fs-sm); max-width: 32ch; opacity: .9; position: relative; }
+  .ic-photo { padding: 0; color: var(--white); background: var(--ink); }
+  .ic-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: transform 1s var(--ease); }
+  .ic-photo:hover img { transform: scale(1.05); }
+  .ic-photo::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 35%, rgba(8,9,10,.85)); }
+  .ic-photo-text { margin-top: auto; padding: 1.75rem; display: grid; gap: .6rem; }
+  .ic-title { font-size: var(--fs-lg); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; max-width: 20ch; }
+  .ic-stats { background-color: var(--paper); }
+  .ic-machine { position: absolute; right: -6%; top: 14%; width: 70%; filter: drop-shadow(0 20px 24px rgba(0,0,0,.18)); transition: transform .9s var(--ease); }
+  .ic-stats:hover .ic-machine { transform: translateX(-10px) scale(1.03); }
+  .ic-stat-list { margin-top: auto; display: grid; gap: .35rem; position: relative; font-size: var(--fs-sm); color: var(--steel); }
+  .ic-stat-list strong { font-size: clamp(1.6rem, 1.2rem + 1vw, 2.2rem); color: var(--ink); font-weight: 600; letter-spacing: -0.04em; margin-right: .25rem; }
+  .ic-stat-list span:last-child strong { font-size: inherit; color: var(--ink); }
+  .ic :global(.circle-btn) { transition: transform .45s var(--ease), background-color .3s; }
+  .ic:hover :global(.circle-btn) { background: var(--red); }
+  .ic-red:hover :global(.circle-btn) { background: var(--ink); }
+  .ic:hover :global(.arrow-ne) { transform: rotate(45deg); }
+  @media (max-width: 1000px) { .intro-head { grid-template-columns: 1fr; } .intro-cards { grid-template-columns: 1fr 1fr; } .ic-stats { grid-column: 1 / -1; min-height: 300px; } .ic-machine { width: 40%; top: 6%; } }
+  @media (max-width: 640px) { .intro-cards { grid-template-columns: 1fr; } .ic-machine { width: 55%; } }
+</style>

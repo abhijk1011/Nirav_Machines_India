@@ -1,0 +1,910 @@
+{
+ "2020_04_nirav-c-type-power-press": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2024_07_2in1-uncoiler-leveler-ul": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2024_07_Pneumatic-Cross-Shaft": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2024_07_nirav-pillar-type-power-press": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2024_07_nirav-ungeared-power-press": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2024_07_vinay-power-press-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_2-Motorised-Ironworker-RMT-10B": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_3-Motorised-Ironworker-RMT-12B": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_3-in-1-Combination-Shear-Brake-Roll": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_CNC-Press-Brake-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_CNC-Press-Brake-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_CNC-Servo-Electric-Press-brake": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_Double-Body-Fly-Pres-Machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_Foot-Shearing-Machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_HYDRAULIC-SHEARING-MACHINE": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_Heavy-Duty-Bus-Bar": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_High-Speed-Press": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_Hydraulic-Ironworker": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_Hydraulic-Press-c-type1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_Hydraulic-Press-c-type2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_Hydraulic-cnc-GUilotine-Shearing-Machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_Hydraulic-swing-beam-shearing-front": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_Indian-Press-Brake": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_Mechanical-Shearing": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_Motorised-Ironworker-RMT-8B": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_Motorised-bead-bending-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_PBB-1020-2.5": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_PBB-1020-2A": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_PBB-1020-3SH": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_PBB-2020-1.2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_Pedal-Shearing-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_Pedal-Shearing-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_Pedal-Shearing-3-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_Pneumatic-Cross-Shaft-1": {
+  "cut": false,
+  "kind": "drawing"
+ },
+ "2025_04_Pneumatic-Cross-Shaft-2": {
+  "cut": false,
+  "kind": "drawing"
+ },
+ "2025_04_Portable-Bus-Bar": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_Single-Body-Fly-Press": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_Steel-Body-Fly-Press": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_V-Notching-Pedal-Shearing": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_V-Notching-Pedal-Shearing-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_V-Notching-Pedal-Shearing-3": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_electric-section-pipe-roll-bending-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_hand-operated-plate-bending": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_hand-type-beading-machine-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_hand-type-beading-machine-3": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_hydraulic-pipe-bending": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_hydraulic-profile-bending-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_hydraulic-pyramid-3-roller-plate-bending-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_hydraulic-section-pipe-roll-bending-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_hydraulic-section-pipe-roll-bending-machine-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_hydraulic-swing-beam-shearing-back": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_manual-pipe-bending": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_manual-slip-rolling-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_mechanical-three-roller-rolling": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_motorside-slip-rolling-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_motorside-slip-rolling-machine-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_motorside-slip-rolling-machine-3": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_04_motorside-slip-rolling-machine-4": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_nc-press-break": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_pan-box-brake-machine-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_04_pan-box-brake-machine-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_08_bench-lathe-c0632e": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_08_bench-lathe-cq6230d": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_08_c0636d-metal-bench-lathe-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_08_engine-lathe-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_08_high-precision-lathe-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_08_lathe-machine-gh1440k": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_08_lathe-machine-gh1440k-2": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_08_lathe-machine-gh1440k-3": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_08_lathe-machine-gh1440k-4": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_08_lathe-machine-gh1440k-5": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_08_lathe-machinec0636a": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_08_meta-turning-machine-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_08_meta-turning-machine-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_08_meta-turning-machine-3": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_08_meta-turning-machine-4": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_08_meta-turning-machine-5": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_08_metal-bench-lathe-machine-c0636a": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_08_metal-bench-lathe-machine-cq636g": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_08_universal-lathe-machine-gh-1840": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_08_universal-lathe-machine-gh-1860": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_08_universal-lathe-machine-gh-2060": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_08_universal-lathe-machine-gh-2060-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_08_universal-mechanical-precision-lathe-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_08_universal-mechanical-precision-lathe-machine-c0632c": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_12-mm-tapping-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_12mm-extra-distance-tapping-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_19mm-tapping-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_6-mm-tapping-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_af-pneumatic-air-feeder-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_af-pneumatic-air-feeder-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_af-pneumatic-air-feeder-3": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_af-pneumatic-air-feeder-4": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_09_all-geared-precision-radial-drilling-machine-mag-2-3-4": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_automatic-pitch-control-tapping-machine-19mm": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_booster-air-compressor": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_booster-air-compressor-22": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_booster-air-compressor-3": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_bs-1018-horizontal-band-saw-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_cg-100-grinding-machine-min": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_ck210-cnc-mini-lathe-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_ck6150e-metal-bed-cnc-lathe": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_cm6241-lathe-machine-specifications": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_cm6241-lathe-machine-specifications-2": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_09_cm6241-lathe-machine-specifications-3": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_09_cm6241-lathe-machine-specifications-4": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_09_cnc-centerless-grinding-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_cnc-lathe-ck6130s": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_cnc-lathe-ck6130s-2": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_09_cnc-lathe-ck6130s-3": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_09_cnc-milling-machine-xk6325-xk6325d": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_cone-pulley-drive-shaping-machines-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_cone-pulley-drive-shaping-machines-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_fine-feed-cone-fulley-type-radial-drill-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_gear-drive-wm210v-g-variable-speed-mini-lathe-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_gh1440a-metal-mechanical-universal-lathe-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_gh600-gear-head-hobby-lathe-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_ghs4228-automatic-cnc-horizontal-band-sawing-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_ghs4228-automatic-cnc-horizontal-band-sawing-machine-2": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_09_gmt-surface-grinders-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_gmt-surface-grinders-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_gmt-surface-grinders-3": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_gmt-surface-grinders-4": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_gmt-surface-grinders-5": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_gmt-surface-grinders-6": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_heavyt-series-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_horizontal-metal-cutting-band-saw-machine-sm225": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_horizontal-metal-cutting-band-saw-machine-sm225-3": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_hydraulic-control-hacksaw-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_hydraulic-radial-drill-machine-z3050x16-1-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_hydraulic-radial-drill-machine-z3050x16-1-2": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_09_hydraulic-radial-drill-machine-z3050x16-1-3": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_hydraulic-radial-drill-machine-z3050x16-1-4": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_hydraulic-radial-drill-machine-z3080x25-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_kgs-hydraulic-surface-grinder-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_kgs-surface-grinder-machines-kgs1640-ahd-ahr-kgs1632-ahd-ahr": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_light-duty-skl-lathe-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_light-series-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_medium-duty-lathe-machine-": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_medium-duty-lathe-machine-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_medium-duty-lathe-machine-3": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_milling-machine-x6436w-and-x6436": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_milling-machine-x6436w-and-x6436-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_milling-machine-x6436w-and-x6436-3": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_mm-c1-micro-lathe": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_ncf-200-11": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_ncf-200-22": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_ncf-200-33": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_olympic-brand-slotting-machine-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_olympic-brand-slotting-machine-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_pillar-drilling-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_pitch-control-tapping-machine-1": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_09_pitch-control-tapping-machine-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_pitch-control-tapping-machine-3": {
+  "cut": false,
+  "kind": "drawing"
+ },
+ "2025_09_pr-servo-electric-tapping-machines-t-4": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_pr-servo-electric-tapping-machines-t1-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_pr-servo-electric-tapping-machines-t1-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_pr-servo-electric-tapping-machines-t2-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_pr-servo-electric-tapping-machines-t2-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_radia-drill-machine-zq3040x10-1-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_radia-drill-machine-zq3040x10-1-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_radia-drill-machine-zq3040x10-1-3": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_09_radial-drilling-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_reciprocating-air-compressor-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_rfs-high-speed-roller-feeder-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_rfs-high-speed-roller-feeder-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_screw-air-compressor": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_screw-air-compressor-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_screw-air-compressor-3": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_series-milling-and-drilling-machine-zx7550": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_series-milling-and-drilling-machine-zx7550-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_sgi-1500mm-precision-universal-cylindrical-grinding-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_shimoga-lathe-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_surface-grinder-machine-kgs1224-ahd-ahr-and-kgs1024-ahd-ahr": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_universal-milling-machine-uwf-3-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_universal-milling-machine-uwf-3-2": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_09_universal-milling-machine-uwf-3-3": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_universal-milling-machine-uwf-3-4": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_09_universal-swivel-head-milling-machine-lm1450a": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_universal-swivel-head-milling-machine-lm1450a-2": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_09_universal-swivel-head-milling-machine-lm1450a-3": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_09_universal-type-milling-machine-x6132-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_universal-type-milling-machine-x6132-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_universal-type-milling-machine-x6132-3": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_vertical-knee-type-milling-machines-X5032-to-X5040": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_vertical-milling-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_wm250v-lathe-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_z5030-gear-head-drilling-machine": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_z5030-gear-head-drilling-machine-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_z5030-gear-head-drilling-machine-3": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_09_zx40hs-drill-cum-milling-machine-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_10_2-in1-decoiler-with-straightner-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_10_2-in1-decoiler-with-straightner-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_10_NCHW2A-3-in1-decoiler-straightener-feeder-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_10_NCHW2A-3-in1-decoiler-straightener-feeder-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_10_heavy-duty-swing-shear-cut-to-length-line-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_10_heavy-duty-swing-shear-cut-to-length-line-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_10_jm3-straightener-machine-series": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_10_zncf-servo-zigzag-feeder-3": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_10_zncf-servo-zigzag-feeder-4": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_12_bandsaw-butt-welding-machine-a": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_12_bandsaw-butt-welding-machine-b": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_12_fiber-customised-laser-making-machine-22": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_12_fiber-custumised-laser-making-machine-11": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_12_fiber-laser-making-machine-1": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_12_fiber-laser-making-machine-parts-2": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_12_fiber-laser-welding-machine-parts-4": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_12_fiber-laser-welding-machine11": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_12_fiber-laser-welding-machine22": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_12_fiber-laser-welding-machine3": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_12_fibre-laser-cutting-machine-a": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_12_fibre-laser-cutting-machine-b": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_12_fibre-laser-cutting-machine-c": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_12_micro-wire-butt-welder-machine-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_12_micro-wire-butt-welder-machine-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_12_micro-wire-butt-welder-machine-3": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_12_pedal-operated-spot-machine-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_12_pedal-operated-spot-machine-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_12_pneumatic-accessories-filters-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_12_pneumatic-accessories-filters-2": {
+  "cut": false,
+  "kind": "photo"
+ },
+ "2025_12_pneumatic-accessories-frl-units-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_12_pneumatic-accessories-frl-units-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_12_pneumatic-accessories-of-gun-1": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_12_pneumatic-accessories-of-gun-2": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_12_pneumatic-spot-welding-machine-a": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_12_pneumatic-spot-welding-machine-b": {
+  "cut": true,
+  "kind": "cutout"
+ },
+ "2025_12_projection-welding-11-1": {
+  "cut": true,
+  "kind": "cutout"
+ }
+}

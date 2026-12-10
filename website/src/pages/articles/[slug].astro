@@ -1,0 +1,20 @@
+---
+import { getCollection, render } from 'astro:content';
+import Post from '../../layouts/Post.astro';
+
+export async function getStaticPaths() {
+  const all = await getCollection('articles');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const words = (entry.body ?? '').split(/\s+/).length;
+const readMins = Math.max(2, Math.round(words / 200));
+const more = [
+  ...(await getCollection('articles')).map((e) => ({ ...e, base: '/articles/' })),
+  ...(await getCollection('blog')).map((e) => ({ ...e, base: '/blog/' })),
+].filter((e) => e.id !== entry.id).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+---
+<Post entry={entry} section={{ label: 'Articles & Guides', href: '/articles/' }} readMins={readMins} more={more}>
+  <Content />
+</Post>

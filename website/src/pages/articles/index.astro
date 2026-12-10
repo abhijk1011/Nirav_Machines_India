@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PostIndex from '../../components/PostIndex.astro';
+import EnquiryBand from '../../components/EnquiryBand.astro';
+const entries = (await getCollection('articles')).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title={"Articles & Guides"} description="In-depth buying guides that explain how machines work, which specifications matter and how to size the right model for your job.">
+  <PageHero title={"Articles & Guides"} lead="In-depth buying guides that explain how machines work, which specifications matter and how to size the right model for your job." eyebrow="Buying guides" crumbs={[{ label: 'Articles & Guides' }]}>
+    <nav class="switch" aria-label="Resources">
+      <a href="/articles/" class:list={['chip dark-chip', { on: 'articles' === 'articles' }]}>Articles &amp; guides</a>
+      <a href="/blog/" class:list={['chip dark-chip', { on: 'articles' === 'blog' }]}>Blog</a>
+      <a href="/faq/" class="chip dark-chip">FAQs</a>
+    </nav>
+  </PageHero>
+  <PostIndex entries={entries} base="/articles/" />
+  <EnquiryBand />
+</Base>
+<style>
+  .switch { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; }
+  .switch a.on { background: var(--white); color: var(--ink); }
+</style>

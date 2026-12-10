@@ -1,0 +1,33 @@
+---
+interface Cell { t: string; s: number; th: boolean }
+interface Row { head: boolean; cells: Cell[] }
+interface Props { rows: Row[]; caption?: string }
+const { rows, caption } = Astro.props;
+---
+<p class="spec-hint" aria-hidden="true">Swipe to compare all models <span>→</span></p>
+<div class="spec-wrap" tabindex="0" role="region" aria-label={caption ?? 'Specification table'} data-spec-wrap>
+  <table class="spec">
+    {caption && <caption class="sr-only">{caption}</caption>}
+    <tbody>
+      {rows.map((r) => (
+        <tr class:list={{ head: r.head }}>
+          {r.cells.map((c, i) => (r.head || (c.th && i === 0) ? <th scope={r.head ? 'col' : 'row'} colspan={c.s > 1 ? c.s : undefined}>{c.t}</th> : <td colspan={c.s > 1 ? c.s : undefined}>{c.t}</td>))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .spec-hint { display: none; align-items: center; gap: .4rem; margin-bottom: .6rem; font-size: var(--fs-xs); color: var(--steel); }
+  .spec-hint span { display: inline-block; animation: nudge 1.6s var(--ease) infinite; }
+  .spec-hint:has(+ .is-wide) { display: flex; }
+  @keyframes nudge { 50% { transform: translateX(4px); } }
+  @media (prefers-reduced-motion: reduce) { .spec-hint span { animation: none; } }
+</style>
+
+<script>
+  const mark = () => document.querySelectorAll<HTMLElement>('[data-spec-wrap]').forEach((w) => w.classList.toggle('is-wide', w.scrollWidth > w.clientWidth + 4));
+  mark();
+  addEventListener('resize', mark, { passive: true });
+</script>

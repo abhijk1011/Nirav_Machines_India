@@ -1,0 +1,50 @@
+---
+import { splitLead } from '../../lib/catalog.js';
+// Renders the product description blocks extracted from the old site.
+// Short label-like paragraphs ("FRAME", "Low Noise") become sub-headings.
+interface Item { type: 'p' | 'ul' | 'table'; text?: string; items?: string[]; rows?: string[][] }
+interface Section { heading: string; items: Item[] }
+interface Props { sections: Section[]; skipLists?: string[][] }
+const { sections, skipLists = [] } = Astro.props;
+
+const same = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
+const isLabel = (it: Item, next?: Item) => {
+  if (it.type !== 'p' || !it.text) return false;
+  const t = it.text.trim();
+  if (t.length > 42 || /[.:;,]$/.test(t)) return false;
+  if (t === t.toUpperCase() && /[A-Z]/.test(t)) return true;
+  return !!next && ((next.type === 'p' && (next.text?.length ?? 0) > t.length * 2) || next.type === 'ul');
+};
+const nice = (t: string) => (t === t.toUpperCase() ? t.charAt(0) + t.slice(1).toLowerCase() : t);
+
+const clean = sections
+  .map((s) => ({ ...s, items: s.items.filter((it) => !(it.type === 'ul' && skipLists.some((l) => same(l, it.items ?? [])))) }))
+  .filter((s) => s.items.length);
+---
+{clean.map((s) => (
+  <div class="rb-sec">
+    {s.heading && <h3 class="rb-h">{s.heading}</h3>}
+    {s.items.map((it, i) =>
+      it.type === 'ul' ? (
+        <ul class="rb-ul">{it.items!.map((li) => { const [lead, rest] = splitLead(li); return <li>{lead && <strong>{lead}: </strong>}{rest}</li>; })}</ul>
+      ) : it.type === 'table' ? (
+        <div class="spec-wrap"><table class="spec"><tbody>{it.rows!.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody></table></div>
+      ) : isLabel(it, s.items[i + 1]) ? (
+        <h4 class="rb-label">{nice(it.text!)}</h4>
+      ) : (
+        <p>{it.text}</p>
+      )
+    )}
+  </div>
+))}
+
+<style>
+  .rb-sec { display: grid; gap: .9rem; }
+  .rb-sec + .rb-sec { margin-top: 2.25rem; }
+  .rb-h { font-size: var(--fs-lg); }
+  .rb-label { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.015em; margin-top: .9rem; color: var(--ink); }
+  .rb-sec p { color: #3a3f45; line-height: 1.75; max-width: 75ch; }
+  .rb-ul { list-style: none; display: grid; gap: .6rem; max-width: 80ch; }
+  .rb-ul li { position: relative; padding-left: 1.6rem; color: #3a3f45; line-height: 1.6; }
+  .rb-ul li::before { content: ''; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 2px; background: var(--ink); transform: rotate(45deg); }
+</style>

@@ -1,0 +1,114 @@
+---
+import Icon from '../Icon.astro';
+import { hotProducts } from '../../data/site.js';
+import { getProduct, mainImage, cut, leafOf, productUrl } from '../../lib/catalog.js';
+
+const items = hotProducts
+  .map((h) => ({ ...h, p: getProduct(h.slug) }))
+  .filter((h) => h.p)
+  .map((h) => ({ ...h, img: cut(mainImage(h.p)), leaf: leafOf(h.p) }));
+const n = items.length;
+---
+<section class="section hot" aria-roledescription="carousel" aria-label="Top machines" data-hot>
+  <div class="container">
+    <div class="hot-head">
+      <div class="stack" style="--stack:1rem">
+        <p class="eyebrow reveal">Top machines</p>
+        <h2 class="h-1 reveal" style="--d:.05s">Most requested<br />by our customers</h2>
+      </div>
+      <div class="hot-nav reveal" style="--d:.1s">
+        <span class="hot-count mono"><span data-hot-num>01</span> / {String(n).padStart(2, '0')}</span>
+        <button class="circle-btn outline" data-hot-prev aria-label="Previous machine"><Icon name="arrow-left" /></button>
+        <button class="circle-btn dark-btn" data-hot-next aria-label="Next machine"><Icon name="arrow-right" /></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hot-stage" data-hot-stage>
+    <div class="hot-words" aria-hidden="true">
+      {items.map((it, i) => <span class:list={['hot-word', { on: i === 0 }]} data-word>{it.display}</span>)}
+    </div>
+    <ul class="hot-track">
+      {items.map((it, i) => (
+        <li class="hot-item" data-item data-pos={i === 0 ? 0 : i === 1 ? 1 : i === n - 1 ? -1 : i < n / 2 ? 2 : -2} aria-roledescription="slide" aria-label={`${i + 1} of ${n}: ${it.p.name}`}>
+          <a href={productUrl(it.p)} tabindex={i === 0 ? 0 : -1} aria-hidden={i === 0 ? undefined : 'true'}>
+            <img src={it.img} alt={it.p.name} width="1000" height="1000" loading={i < 2 || i === n - 1 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="hot-floor" aria-hidden="true"></div>
+  </div>
+
+  <div class="container">
+    <div class="hot-info" aria-live="polite">
+      {items.map((it, i) => (
+        <div class:list={['hot-panel', { on: i === 0 }]} data-panel hidden={i !== 0}>
+          <div class="hot-meta">
+            {it.leaf && <span class="chip">{it.leaf.name}</span>}
+            {it.p.models.length > 0 && <span class="chip mono">{it.p.models.length} model{it.p.models.length > 1 ? 's' : ''}</span>}
+          </div>
+          <div class="hot-copy">
+            <h3 class="h-2">{it.p.name}</h3>
+            <p class="muted">{it.line}</p>
+          </div>
+          <div class="hot-actions">
+            <a href={productUrl(it.p)} class="btn"><span class="btn-label">View machine</span><span class="btn-dot"><Icon name="arrow-right" /></span></a>
+            <a href={`/enquiry/?product=${it.p.slug}`} class="text-link">Enquire <Icon name="arrow-ne" /></a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hot { background: var(--white); overflow: hidden; padding-top: clamp(2rem, 1rem + 3vw, 4rem); padding-bottom: clamp(4rem, 3rem + 4vw, 7rem); }
+  .hot-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; }
+  .hot-nav { display: flex; align-items: center; gap: .6rem; }
+  .hot-count { margin-right: 1rem; color: var(--steel); font-size: var(--fs-sm); }
+
+  .hot-stage { position: relative; height: clamp(360px, 44vw, 640px); margin-top: clamp(1rem, 3vw, 2.5rem); touch-action: pan-y; user-select: none; }
+  .hot-words { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+  .hot-word {
+    grid-area: 1 / 1; font-size: clamp(4.5rem, 1rem + 14vw, 17rem); font-weight: 800; letter-spacing: -0.06em; line-height: .8; white-space: nowrap;
+    color: #e8e8e5; text-transform: uppercase; opacity: 0; transform: translateY(12%); transition: opacity .6s var(--ease), transform .8s var(--ease);
+  }
+  .hot-word.on { opacity: 1; transform: none; }
+  .hot-track { list-style: none; position: absolute; inset: 0; }
+  .hot-item {
+    position: absolute; left: 50%; top: 50%; width: clamp(300px, 40vw, 600px); aspect-ratio: 1;
+    transform: translate(-50%, -50%) scale(var(--s, 1)) translateX(var(--x, 0)); opacity: var(--o, 1); filter: var(--f, none);
+    transition: transform 1s var(--ease), opacity .8s var(--ease), filter .8s var(--ease); z-index: var(--z, 1);
+  }
+  .hot-item a { display: block; height: 100%; }
+  .hot-item img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 40px 40px rgba(11,12,14,.2)); pointer-events: none; }
+  .hot-item[data-pos='0'] { --s: 1; --x: 0; --o: 1; --z: 3; }
+  .hot-item[data-pos='-1'] { --s: .42; --x: -185%; --o: .38; --f: blur(4px) grayscale(.7); --z: 2; }
+  .hot-item[data-pos='1'] { --s: .42; --x: 185%; --o: .38; --f: blur(4px) grayscale(.7); --z: 2; }
+  .hot-item[data-pos='-2'] { --s: .3; --x: -280%; --o: 0; --z: 1; }
+  .hot-item[data-pos='2'] { --s: .3; --x: 280%; --o: 0; --z: 1; }
+  .hot-item[data-pos='-1'], .hot-item[data-pos='1'] { cursor: pointer; }
+  .hot-floor { position: absolute; left: 50%; bottom: 8%; width: clamp(260px, 34vw, 520px); height: 40px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(11,12,14,.16), transparent); z-index: 0; }
+
+  .hot-info { display: grid; margin-top: clamp(1.5rem, 3vw, 2.5rem); border-top: 1px solid var(--line); padding-top: 2rem; }
+  .hot-panel { grid-area: 1 / 1; display: grid; grid-template-columns: 1fr 1.6fr auto; gap: 1.5rem 3rem; align-items: center; animation: panel-in .7s var(--ease); }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(10px); } }
+  .hot-meta { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .hot-copy { display: grid; gap: .5rem; }
+  .hot-copy p { max-width: 58ch; }
+  .hot-actions { display: flex; align-items: center; gap: 1.5rem; }
+  @media (max-width: 900px) {
+    .hot-panel { grid-template-columns: 1fr; }
+    .hot-item[data-pos='-1'] { --x: -95%; --o: .35; }
+    .hot-item[data-pos='1'] { --x: 95%; --o: .35; }
+    .hot-item { width: min(78vw, 460px); }
+    .hot-stage { height: min(86vw, 520px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .hot-item, .hot-word { transition: none; } .hot-panel { animation: none; } }
+</style>
+
+<script>
+  import { initHot } from '../../scripts/hot.js';
+  initHot();
+</script>

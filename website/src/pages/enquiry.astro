@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import { company } from '../data/site.js';
+import { products, img, mainImage } from '../lib/catalog.js';
+// Small lookup so the form can show which machine the visitor came from (?product=slug).
+const lookup = Object.fromEntries(products.map((p) => [p.slug, { n: p.name, i: img(mainImage(p), 360) }]));
+---
+<Base title="Request a Quote" description="Request a quotation from Nirav Machines India. Tell us the machine or the job and we'll recommend the right model and send a detailed quote.">
+  <PageHero title="Request a quote" lead="Tell us about the machine or the job. We'll confirm the right model, configuration and accessories, and send a detailed quotation." eyebrow="Enquiry" crumbs={[{ label: 'Request a quote' }]} />
+  <section class="section">
+    <div class="container q-grid">
+      <div class="q-form">
+        <div class="q-product" data-q-product hidden>
+          <img alt="" width="360" height="360" data-q-img />
+          <div><span class="muted">Enquiry for</span><strong data-q-name></strong></div>
+        </div>
+        <ContactForm name="enquiry" product submit="Send enquiry" />
+      </div>
+      <aside class="q-side">
+        <h2 class="h-3">What happens next?</h2>
+        <ol class="steps">
+          <li><span class="mono">01</span><div><strong>We review your requirement</strong><p>An expert checks your material, job size and volume.</p></div></li>
+          <li><span class="mono">02</span><div><strong>We call you to confirm</strong><p>We clarify details and suggest the right capacity and options.</p></div></li>
+          <li><span class="mono">03</span><div><strong>You receive a detailed quotation</strong><p>Model, configuration, accessories, delivery and warranty terms.</p></div></li>
+        </ol>
+        <div class="q-call">
+          <p class="muted">Prefer to talk?</p>
+          <a href={company.phones[1].href} class="btn btn-sm"><span class="btn-label"><Icon name="phone" class="ii" /> {company.phones[1].label}</span></a>
+          <a href={company.whatsapp} class="text-link" target="_blank" rel="noopener"><Icon name="whatsapp" /> Chat on WhatsApp</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <script define:vars={{ lookup }}>
+    const slug = new URLSearchParams(location.search).get('product');
+    const p = slug && lookup[slug];
+    if (p) {
+      const box = document.querySelector('[data-q-product]');
+      box.hidden = false;
+      box.querySelector('[data-q-img]').src = p.i;
+      box.querySelector('[data-q-name]').textContent = p.n;
+      const f = document.querySelector('[data-product-field]');
+      if (f && !f.value) f.value = p.n;
+    }
+  </script>
+</Base>
+<style>
+  .q-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(280px, .7fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .q-form { display: grid; gap: 1.5rem; }
+  .q-product { display: flex; align-items: center; gap: 1rem; padding: .75rem; border-radius: var(--r); background: var(--paper); }
+  .q-product img { width: 72px; height: 72px; border-radius: 12px; object-fit: cover; }
+  .q-product div { display: grid; font-size: var(--fs-sm); }
+  .q-product strong { font-size: 1.05rem; }
+  .q-side { display: grid; gap: 1.5rem; padding: 2rem; border-radius: var(--r-lg); background: var(--ink); color: var(--white); position: sticky; top: calc(var(--header-h) + 2rem); }
+  .steps { list-style: none; display: grid; gap: 1.25rem; }
+  .steps li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; }
+  .steps .mono { color: var(--red); font-size: var(--fs-sm); padding-top: 2px; }
+  .steps p { font-size: var(--fs-sm); color: var(--steel-2); margin-top: .2rem; }
+  .q-call { display: grid; gap: .75rem; justify-items: start; padding-top: 1.5rem; border-top: 1px solid var(--line-dark); }
+  .q-call :global(.btn-label) { background: var(--white); color: var(--ink); }
+  .q-call :global(.ii) { width: 16px; height: 16px; margin-right: .4rem; }
+  @media (max-width: 1000px) { .q-grid { grid-template-columns: 1fr; } .q-side { position: static; } }
+</style>

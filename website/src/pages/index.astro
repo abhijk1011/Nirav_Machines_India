@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import Intro from '../components/home/Intro.astro';
+import HotProducts from '../components/home/HotProducts.astro';
+import CategoryExplorer from '../components/home/CategoryExplorer.astro';
+import RangeTabs from '../components/home/RangeTabs.astro';
+import FeatureReveal from '../components/home/FeatureReveal.astro';
+import Insights from '../components/home/Insights.astro';
+import WhyNirav from '../components/home/WhyNirav.astro';
+import Testimonials from '../components/home/Testimonials.astro';
+import Connect from '../components/home/Connect.astro';
+import { company } from '../data/site.js';
+---
+<Base title={`${company.name} — Sheet Metal, Machining & Laser Machinery`} type="website">
+  <script is:inline slot="head">
+    (function () {
+      try {
+        if (!sessionStorage.getItem('nmi-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro');
+        sessionStorage.setItem('nmi-intro', '1');
+      } catch (e) {}
+    })();
+  </script>
+  <link slot="head" rel="preload" as="image" href="/images/site/hero-press-brake-1600.webp" imagesrcset="/images/site/hero-press-brake-960.webp 960w, /images/site/hero-press-brake-1600.webp 1600w, /images/site/hero-press-brake-2400.webp 2400w" imagesizes="100vw" fetchpriority="high" />
+  <Hero />
+  <Intro />
+  <HotProducts />
+  <CategoryExplorer />
+  <RangeTabs />
+  <FeatureReveal />
+  <Insights />
+  <WhyNirav />
+  <Testimonials />
+  <Connect />
+</Base>

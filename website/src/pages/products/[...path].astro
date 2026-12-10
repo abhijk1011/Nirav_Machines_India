@@ -1,0 +1,133 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CategoryTile from '../../components/CategoryTile.astro';
+import EnquiryBand from '../../components/EnquiryBand.astro';
+import Icon from '../../components/Icon.astro';
+import { categories, childrenOf, productsIn, breadcrumbsFor, getCategory, repImage } from '../../lib/catalog.js';
+
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { path: c.path.join('/') }, props: { c } }));
+}
+const { c } = Astro.props;
+const kids = childrenOf(c);
+const items = productsIn(c);
+const main = getCategory(c.path.slice(0, 1));
+const crumbs = breadcrumbsFor(c.path).map((x, i, a) => (i === a.length - 1 ? { label: x.label } : x));
+const key = c.path.join('/');
+const guides = [
+  ...(await getCollection('articles')).map((e) => ({ ...e, base: '/articles/' })),
+  ...(await getCollection('blog')).map((e) => ({ ...e, base: '/blog/' })),
+].filter((e) => e.data.categories.some((g: string) => g.startsWith(key) || key.startsWith(g))).slice(0, 3);
+const siblings = c.parent ? childrenOf(getCategory(c.path.slice(0, -1))) : [];
+const title = c.name;
+const seoTitle = c.level === 1 ? `${c.name} Machinery` : c.name;
+---
+<Base title={seoTitle} description={`${c.description} Browse ${items.length} ${c.name.toLowerCase()} machines from Nirav Machines India.`.slice(0, 160)}>
+  <PageHero title={title} lead={c.description} crumbs={crumbs} eyebrow={`${items.length} machine${items.length === 1 ? '' : 's'}${kids.length ? ` · ${kids.length} ranges` : ''}`} image={`/images/site/cat-${main.slug}`}>
+    {siblings.length > 1 && (
+      <nav class="sib" aria-label="Related ranges">
+        {siblings.map((s) => <a href={s.url} class:list={['chip dark-chip', { on: s.slug === c.slug }]} aria-current={s.slug === c.slug ? 'page' : undefined}>{s.name}</a>)}
+      </nav>
+    )}
+  </PageHero>
+
+  {kids.length > 0 && (
+    <section class="section-sm ranges">
+      <div class="container">
+        <h2 class="h-2 sec-title">Browse by range</h2>
+        <div class="tiles">
+          {kids.map((k) => (
+            <CategoryTile name={k.name} href={k.url} image={repImage(k)} meta={`${k.products.length} machine${k.products.length === 1 ? '' : 's'}`} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section-sm catalog" data-catalog>
+    <div class="container">
+      <div class="cat-head">
+        <h2 class="h-2">{kids.length ? `All ${c.name.toLowerCase()} machines` : `${items.length} machine${items.length === 1 ? '' : 's'}`}</h2>
+        {items.length > 6 && (
+          <label class="cat-search">
+            <Icon name="search" />
+            <span class="sr-only">Search in {c.name}</span>
+            <input type="search" placeholder={`Search ${c.name.toLowerCase()}…`} data-cat-q autocomplete="off" />
+          </label>
+        )}
+      </div>
+      {kids.length > 1 && (
+        <div class="cat-filters" role="group" aria-label="Filter by range">
+          <button class="chip-btn on" data-cat-f="">All <span>{items.length}</span></button>
+          {kids.map((k) => <button class="chip-btn" data-cat-f={k.slug}>{k.name} <span>{k.products.length}</span></button>)}
+        </div>
+      )}
+      <p class="cat-status" aria-live="polite" data-cat-status></p>
+      <div class="p-grid" data-cat-grid>
+        {items.map((p, i) => <ProductCard product={p} eager={i < 4} />)}
+      </div>
+      <div class="cat-empty" data-cat-empty hidden>
+        <p class="muted">No machines match. <a href="/enquiry/" style="text-decoration:underline">Send us your requirement</a> and we'll help.</p>
+      </div>
+    </div>
+  </section>
+
+  {guides.length > 0 && (
+    <section class="section-sm guides">
+      <div class="container">
+        <h2 class="h-2 sec-title">Helpful guides</h2>
+        <div class="g-grid">
+          {guides.map((g) => (
+            <a href={`${g.base}${g.id}/`} class="g-card">
+              <span class="g-cat">{g.data.category}</span>
+              <span class="g-title">{g.data.title}</span>
+              <span class="g-desc">{g.data.description}</span>
+              <span class="text-link">Read <Icon name="arrow-right" /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <EnquiryBand />
+</Base>
+
+<style>
+  .sib { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; }
+  .sib a { transition: background-color .2s, color .2s; }
+  .sib a:hover { background: rgba(255,255,255,.14); }
+  .sib a.on { background: var(--white); color: var(--ink); }
+  .ranges { background: var(--paper); }
+  .sec-title { margin-bottom: 1.75rem; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 1rem; }
+  @media (max-width: 560px) { .tiles { grid-template-columns: 1fr 1fr; gap: .65rem; } }
+  .cat-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+  .cat-search { display: flex; align-items: center; gap: .6rem; height: 50px; padding: 0 1.1rem; border-radius: var(--r-pill); background: var(--paper); border: 1px solid var(--line); min-width: min(100%, 340px); }
+  .cat-search:focus-within { border-color: var(--ink); background: var(--white); }
+  .cat-search :global(svg) { width: 18px; height: 18px; color: var(--steel); }
+  .cat-search input { flex: 1; border: 0; outline: 0; background: none; height: 100%; }
+  .cat-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+  .chip-btn { display: inline-flex; align-items: center; gap: .45rem; height: 38px; padding: 0 .95rem; border-radius: var(--r-pill); border: 1px solid var(--line); font-size: var(--fs-sm); font-weight: 600; transition: background-color .2s, color .2s, border-color .2s; }
+  .chip-btn span { font-family: var(--mono); font-size: .72rem; color: var(--steel); }
+  .chip-btn:hover { border-color: var(--ink); }
+  .chip-btn.on { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .chip-btn.on span { color: var(--steel-2); }
+  .cat-status { font-size: var(--fs-sm); color: var(--steel); margin-bottom: 1rem; min-height: 1px; }
+  .cat-empty { padding: 2rem 0; }
+  .guides { background: var(--paper); }
+  .g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
+  .g-card { display: grid; gap: .6rem; align-content: start; padding: 1.5rem; border-radius: var(--r); background: var(--white); transition: box-shadow .4s var(--ease), transform .4s var(--ease); }
+  .g-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+  .g-cat { font-size: var(--fs-xs); font-weight: 600; color: var(--red); }
+  .g-title { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
+  .g-desc { font-size: var(--fs-sm); color: var(--steel); }
+</style>
+
+<script>
+  import { initFilter } from '../../scripts/filter.js';
+  initFilter();
+</script>

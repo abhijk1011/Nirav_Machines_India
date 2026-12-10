@@ -1,0 +1,83 @@
+---
+import Icon from '../Icon.astro';
+import CategoryTile from '../CategoryTile.astro';
+import { mains, childrenOf, productsIn, mainImage, img, productUrl, repImage } from '../../lib/catalog.js';
+
+// For each main category: its sub-ranges as tiles (or its products when it has no sub-ranges).
+const tabs = mains.map((m) => {
+  const kids = childrenOf(m);
+  const tiles = kids.length
+    ? kids.map((k) => ({ name: k.name, href: k.url, count: k.products.length, image: repImage(k), unit: 'machine' }))
+    : productsIn(m).map((p) => ({ name: p.name, href: productUrl(p), count: p.models.length, image: img(mainImage(p), 360), unit: 'model' }));
+  return { ...m, tiles };
+});
+---
+<section class="section range" aria-labelledby="range-title">
+  <div class="container">
+    <div class="section-head split">
+      <div class="stack" style="--stack:1rem">
+        <p class="eyebrow reveal">Product range</p>
+        <h2 class="h-1 reveal" id="range-title" style="--d:.05s">Everything your<br />shop floor needs</h2>
+      </div>
+      <p class="lead reveal" style="--d:.1s">Browse each range and jump straight to the machines you need. Every category page lists models, specifications and applications.</p>
+    </div>
+
+    <div class="tabs reveal" role="tablist" aria-label="Product ranges" data-tabs>
+      {tabs.map((t, i) => (
+        <button class:list={['tab', { on: i === 0 }]} role="tab" id={`tab-${t.slug}`} aria-controls={`panel-${t.slug}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+          {t.name}<span class="tab-n mono">{t.products.length}</span>
+        </button>
+      ))}
+    </div>
+
+    {tabs.map((t, i) => (
+      <div class="panel" role="tabpanel" id={`panel-${t.slug}`} aria-labelledby={`tab-${t.slug}`} hidden={i !== 0} data-panel>
+        <div class="tiles">
+          {t.tiles.map((x) => (
+            <CategoryTile name={x.name} href={x.href} image={x.image} meta={`${x.count} ${x.unit}${x.count === 1 ? '' : 's'}`} />
+          ))}
+        </div>
+        <div class="panel-foot">
+          <p class="muted">{t.description}</p>
+          <a href={t.url} class="btn"><span class="btn-label">View all {t.name.toLowerCase()} machines</span><span class="btn-dot"><Icon name="arrow-right" /></span></a>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .range { background: var(--paper); }
+  .tabs { display: flex; gap: .4rem; overflow-x: auto; padding: .35rem; background: var(--white); border-radius: var(--r-pill); width: max-content; max-width: 100%; margin-bottom: 2rem; scrollbar-width: none; box-shadow: var(--shadow-sm); }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { display: inline-flex; align-items: center; gap: .5rem; height: 44px; padding: 0 1.2rem; border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: 600; color: var(--steel); white-space: nowrap; transition: background-color .3s, color .3s; }
+  .tab:hover { color: var(--ink); }
+  .tab.on { background: var(--ink); color: var(--white); }
+  .tab-n { font-size: .7rem; opacity: .7; }
+  .panel { animation: pin .6s var(--ease); }
+  @keyframes pin { from { opacity: 0; transform: translateY(12px); } }
+  .tiles :global(.tile) { border-color: transparent; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 1rem; }
+  @media (max-width: 560px) { .tiles { grid-template-columns: 1fr 1fr; gap: .65rem; } }
+  .panel-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+  .panel-foot p { max-width: 60ch; }
+</style>
+
+<script>
+  document.querySelectorAll('[data-tabs]').forEach((list) => {
+    const tabs = [...list.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
+    const select = (k: number, focus = false) => {
+      tabs.forEach((t, i) => { const on = i === k; t.classList.toggle('on', on); t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; panels[i].hidden = !on; });
+      if (focus) tabs[k].focus();
+      tabs[k].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') select((i + 1) % tabs.length, true);
+        if (e.key === 'ArrowLeft') select((i - 1 + tabs.length) % tabs.length, true);
+      });
+    });
+  });
+</script>

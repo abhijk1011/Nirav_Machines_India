@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+import { getProduct, mainImage, img } from '../lib/catalog.js';
+interface Props { entries: any[]; base: string }
+const { entries, base } = Astro.props;
+const fmt = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+const [first, ...rest] = entries;
+const cover = (e: any) => { const p = getProduct(e.data.cover); return p ? img(mainImage(p), 600) : ''; };
+---
+<section class="section-sm">
+  <div class="container">
+    {first && (
+      <a href={`${base}${first.id}/`} class="feat">
+        <span class="feat-img"><img src={cover(first).replace('-600', '-1000')} alt="" width="1000" height="1000" fetchpriority="high" /></span>
+        <span class="feat-body">
+          <span class="g-cat">{first.data.category} · {fmt(first.data.date)}</span>
+          <span class="feat-title">{first.data.title}</span>
+          <span class="muted">{first.data.description}</span>
+          <span class="btn btn-sm"><span class="btn-label">Read the guide</span><span class="btn-dot"><Icon name="arrow-right" /></span></span>
+        </span>
+      </a>
+    )}
+    <div class="list">
+      {rest.map((e) => (
+        <a href={`${base}${e.id}/`} class="card">
+          <span class="card-img"><img src={cover(e)} alt="" width="600" height="600" loading="lazy" decoding="async" /></span>
+          <span class="card-body">
+            <span class="g-cat">{e.data.category} · {fmt(e.data.date)}</span>
+            <span class="card-title">{e.data.title}</span>
+            <span class="muted card-desc">{e.data.description}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .feat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding: clamp(1rem, 2vw, 1.5rem); border-radius: var(--r-lg); background: var(--paper); margin-bottom: 2rem; }
+  .feat-img { aspect-ratio: 1.2; border-radius: var(--r); overflow: hidden; background: #e9eaeb; }
+  .feat-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+  .feat:hover .feat-img img { transform: scale(1.04); }
+  .feat-body { display: grid; gap: 1rem; justify-items: start; padding-right: 1rem; }
+  .feat-title { font-size: var(--fs-xl); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
+  .g-cat { font-size: var(--fs-xs); font-weight: 600; color: var(--red); }
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; }
+  .card { display: grid; align-content: start; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); transition: box-shadow .4s var(--ease), transform .4s var(--ease); }
+  .card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+  .card-img { aspect-ratio: 1.5; overflow: hidden; background: #e9eaeb; }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; }
+  .card-body { display: grid; gap: .5rem; padding: 1.25rem; }
+  .card-title { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
+  .card-desc { font-size: var(--fs-sm); }
+  @media (max-width: 800px) { .feat { grid-template-columns: 1fr; } }
+</style>

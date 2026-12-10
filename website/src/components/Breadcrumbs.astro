@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+interface Props { items: { label: string; href?: string }[]; light?: boolean }
+const { items, light = false } = Astro.props;
+const all = [{ label: 'Home', href: '/' }, ...items];
+---
+<nav aria-label="Breadcrumb">
+  <ol class:list={['crumbs', { light }]} style="list-style:none;padding:0">
+    {all.map((c, i) => (
+      <li style="display:inline-flex;align-items:center;gap:.6rem">
+        {i > 0 && <Icon name="chevron-right" class="sep" size={14} />}
+        {c.href && i < all.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>

@@ -1,0 +1,93 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from '../Icon.astro';
+import { getProduct, mainImage, cut, productUrl } from '../../lib/catalog.js';
+
+const articles = (await getCollection('articles')).map((e) => ({ ...e, base: '/articles/' }));
+const posts = (await getCollection('blog')).map((e) => ({ ...e, base: '/blog/' }));
+const latest = [...articles, ...posts].sort((a, b) => +b.data.date - +a.data.date).slice(0, 4);
+const fmt = (d: Date) => d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+
+const fp = getProduct('cnc-servo-electric-press-brake');
+const specs = [
+  ['Drive', 'AC servo + ball screw'],
+  ['Ram speed', '200 mm/s'],
+  ['X-axis speed', '500 mm/s'],
+  ['Energy', 'Up to 80% saving*'],
+];
+---
+<section class="section insights" aria-labelledby="ins-title">
+  <div class="container ins-grid">
+    <div>
+      <div class="ins-head">
+        <div class="stack" style="--stack:1rem">
+          <p class="eyebrow reveal">Guides &amp; insights</p>
+          <h2 class="h-1 reveal" id="ins-title" style="--d:.05s">Know your machine<br />before you buy</h2>
+        </div>
+        <a href="/articles/" class="text-link reveal">All guides <Icon name="arrow-right" /></a>
+      </div>
+      <ol class="ins-list">
+        {latest.map((e, k) => (
+          <li class="reveal" style={`--d:${k * 0.05}s`}>
+            <a href={`${e.base}${e.id}/`} class="ins-row">
+              <time datetime={e.data.date.toISOString()} class="ins-date mono">{fmt(e.data.date)}</time>
+              <span class="ins-body">
+                <span class="ins-cat">{e.data.category}</span>
+                <span class="ins-title">{e.data.title}</span>
+              </span>
+              <span class="ins-go"><Icon name="arrow-ne" /></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    {fp && (
+      <aside class="spec-card notch-card reveal" style="--d:.1s" aria-label="Featured machine">
+        <span class="notch"><a href={productUrl(fp)} class="circle-btn" aria-label={`View ${fp.name}`}><Icon name="arrow-ne" class="arrow-ne" /></a></span>
+        <div class="dot-grid on-dark sc-grid" aria-hidden="true"></div>
+        <span class="eyebrow">Featured machine</span>
+        <img src={cut(mainImage(fp))} alt={fp.name} width="800" height="800" loading="lazy" decoding="async" />
+        <h3 class="sc-title">{fp.name}</h3>
+        <dl class="sc-specs">
+          {specs.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+        </dl>
+        <div class="sc-models">
+          {fp.models.slice(0, 4).map((m: string) => <span class="chip dark-chip mono">{m.replace('EURO GENIUS ', '')}</span>)}
+          {fp.models.length > 4 && <span class="chip dark-chip">+{fp.models.length - 4} more</span>}
+        </div>
+        <p class="sc-note">*As stated by the manufacturer.</p>
+        <a href={productUrl(fp)} class="btn btn-light btn-sm"><span class="btn-label">View specifications</span><span class="btn-dot"><Icon name="arrow-right" /></span></a>
+      </aside>
+    )}
+  </div>
+</section>
+
+<style>
+  .ins-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, .8fr); gap: clamp(2rem, 4vw, 5rem); align-items: start; }
+  .ins-head { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+  .ins-list { list-style: none; border-top: 1px solid var(--line); }
+  .ins-row { display: grid; grid-template-columns: 130px 1fr auto; gap: 1.5rem; align-items: center; padding: 1.6rem 0; border-bottom: 1px solid var(--line); }
+  .ins-date { font-size: .78rem; color: var(--steel); }
+  .ins-body { display: grid; gap: .35rem; }
+  .ins-cat { font-size: var(--fs-xs); font-weight: 600; color: var(--red); }
+  .ins-title { font-size: clamp(1.1rem, 1rem + .5vw, 1.4rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.25; transition: color .3s; }
+  .ins-go { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); transition: background-color .3s, color .3s, box-shadow .3s; }
+  .ins-go :global(svg) { width: 18px; height: 18px; transition: transform .45s var(--ease); }
+  .ins-row:hover .ins-go { background: var(--ink); color: var(--white); box-shadow: none; }
+  .ins-row:hover .ins-go :global(svg) { transform: rotate(45deg); }
+  .ins-row:hover .ins-title { color: var(--steel); }
+
+  .spec-card { --notch-bg: var(--white); position: sticky; top: calc(var(--header-h) + 1.5rem); background: var(--ink); color: var(--white); padding: 1.75rem; display: grid; gap: 1.1rem; }
+  .sc-grid { position: absolute; inset: 0; z-index: -1; opacity: .9; mask-image: radial-gradient(70% 50% at 50% 30%, black, transparent); }
+  .spec-card img { width: 86%; margin: -.25rem auto 0; aspect-ratio: 1.25; object-fit: contain; filter: drop-shadow(0 24px 30px rgba(0,0,0,.5)); }
+  .sc-title { font-size: var(--fs-lg); }
+  .sc-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 0; background: var(--line-dark); border-radius: 12px; overflow: hidden; }
+  .sc-specs div { background: var(--ink-2); padding: .8rem .9rem; display: grid; gap: .15rem; }
+  .sc-specs dt { font-size: var(--fs-xs); color: var(--steel-2); }
+  .sc-specs dd { margin: 0; font-weight: 600; font-size: var(--fs-sm); }
+  .sc-models { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sc-note { font-size: .7rem; color: var(--steel); }
+  @media (max-width: 1000px) { .ins-grid { grid-template-columns: 1fr; } .spec-card { position: relative; top: 0; } }
+  @media (max-width: 560px) { .ins-row { grid-template-columns: 1fr auto; } .ins-date { grid-column: 1 / -1; } }
+</style>

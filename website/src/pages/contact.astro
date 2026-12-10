@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import { company } from '../data/site.js';
+const ld = { '@context': 'https://schema.org', '@type': 'LocalBusiness', name: company.name, telephone: company.phones.map((p) => p.label.replace(/\s/g, '')), email: company.emails[0],
+  address: { '@type': 'PostalAddress', streetAddress: company.address.lines.slice(0, 2).join(', '), addressLocality: 'Vasai (East), Thane', postalCode: '401208', addressRegion: 'Maharashtra', addressCountry: 'IN' },
+  openingHours: 'Mo-Sa 10:00-18:00' };
+---
+<Base title="Contact Us" description={`Contact Nirav Machines India — call ${company.phones[0].label}, email ${company.emails[0]} or visit our showroom in Vasai (East), Thane.`} jsonld={ld}>
+  <PageHero title="Let's talk machines" lead="Call, email or send us a message. Tell us what you make, and we'll help you choose the right machine." eyebrow="Contact" crumbs={[{ label: 'Contact' }]} />
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="info">
+        <div class="info-card">
+          <span class="ic-ico"><Icon name="phone" /></span>
+          <h2 class="h-3">Call us</h2>
+          {company.phones.map((p) => <a href={p.href}>{p.label}</a>)}
+        </div>
+        <div class="info-card">
+          <span class="ic-ico"><Icon name="mail" /></span>
+          <h2 class="h-3">Email</h2>
+          {company.emails.map((e) => <a href={`mailto:${e}`}>{e}</a>)}
+        </div>
+        <div class="info-card">
+          <span class="ic-ico"><Icon name="pin" /></span>
+          <h2 class="h-3">Showroom</h2>
+          <address>{company.address.lines.map((l) => <span>{l}</span>)}</address>
+          <a href={company.address.map} target="_blank" rel="noopener" class="text-link">Open in Google Maps <Icon name="external" /></a>
+        </div>
+        <div class="info-card">
+          <span class="ic-ico"><Icon name="clock" /></span>
+          <h2 class="h-3">Opening hours</h2>
+          {company.hours.map((h) => <span><strong>{h.days}</strong> · {h.time}</span>)}
+        </div>
+      </div>
+      <div class="form-card">
+        <h2 class="h-2">Send us a message</h2>
+        <p class="muted">Fields marked * are required.</p>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .contact-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
+  .info { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .info-card { display: grid; gap: .45rem; align-content: start; padding: 1.5rem; border-radius: var(--r); background: var(--paper); font-size: var(--fs-sm); }
+  .info-card a:not(.text-link) { font-weight: 600; font-size: 1rem; }
+  .info-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .info-card address { font-style: normal; display: grid; color: var(--steel); line-height: 1.6; }
+  .info-card .text-link { margin-top: .5rem; }
+  .ic-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--white); margin-bottom: .5rem; }
+  .ic-ico :global(svg) { width: 20px; height: 20px; }
+  .form-card { display: grid; gap: .75rem; padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); border-radius: var(--r-lg); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+  .form-card .muted { margin-bottom: 1rem; font-size: var(--fs-sm); }
+  @media (max-width: 1000px) { .contact-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .info { grid-template-columns: 1fr; } }
+</style>

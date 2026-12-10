@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { company } from '../data/site.js';
+---
+<Base title="Privacy Policy" description="How Nirav Machines India collects, uses and protects information you share through this website.">
+  <PageHero title="Privacy policy" lead="How we collect, use and protect the information you share with us through this website." crumbs={[{ label: 'Privacy policy' }]} />
+  <section class="section">
+    <div class="container-narrow prose">
+      <p><em>This policy is a starting template and should be reviewed by Nirav Machines India before launch.</em></p>
+      <h2>Information we collect</h2>
+      <p>When you fill in a contact or quotation form, we collect the details you provide — such as your name, phone number, email address, company, city and the details of your requirement.</p>
+      <p>Like most websites, our hosting provider may also record basic technical information such as your IP address, browser type and the pages you visit, for security and to keep the site running reliably.</p>
+      <h2>How we use your information</h2>
+      <ul>
+        <li>To respond to your enquiry and prepare quotations</li>
+        <li>To provide installation, training and after-sales support</li>
+        <li>To keep records of our communication with you</li>
+      </ul>
+      <p>We do not sell your personal information to anyone.</p>
+      <h2>Sharing</h2>
+      <p>We may share your details with manufacturers or service partners only where needed to answer your enquiry or support your machine, and with service providers that host this website and process form submissions on our behalf.</p>
+      <h2>Retention and security</h2>
+      <p>We keep enquiry information only as long as needed for the purposes above and take reasonable measures to protect it.</p>
+      <h2>Your choices</h2>
+      <p>You can ask us to update or delete the information you have shared with us at any time by writing to <a href={`mailto:${company.emails[0]}`}>{company.emails[0]}</a>.</p>
+      <h2>Contact</h2>
+      <p>{company.name}, {company.address.lines.join(', ')}. Phone: <a href={company.phones[0].href}>{company.phones[0].label}</a>.</p>
+    </div>
+  </section>
+</Base>

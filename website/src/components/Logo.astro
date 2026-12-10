@@ -1,0 +1,20 @@
+---
+import NMark from './NMark.astro';
+interface Props { class?: string; tagline?: boolean }
+const { class: cls = '', tagline = false } = Astro.props;
+---
+<a href="/" class:list={['logo', cls]} aria-label="Nirav Machines India — home">
+  <NMark class="logo-mark" />
+  <span class="logo-text">
+    <span class="logo-name">Nirav Machines<span class="logo-india"> India</span></span>
+    {tagline && <span class="logo-tag">Engineering your dreams with us</span>}
+  </span>
+</a>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: .7rem; color: inherit; }
+  .logo-mark { width: 38px; height: auto; flex: none; }
+  .logo-text { display: grid; line-height: 1.05; }
+  .logo-name { font-weight: 700; font-size: 1.02rem; letter-spacing: -0.02em; white-space: nowrap; }
+  .logo-india { font-weight: 500; opacity: .7; }
+  .logo-tag { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; opacity: .55; margin-top: .3rem; }
+</style>

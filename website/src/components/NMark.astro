@@ -1,0 +1,17 @@
+---
+// The Nirav "N" monogram, vectorised from the brand favicon.
+import mark from '../data/n-mark.json';
+interface Props { class?: string; mono?: boolean; title?: string }
+const { class: cls, mono = false, title } = Astro.props;
+const id = 'nm' + Math.random().toString(36).slice(2, 7);
+---
+<svg class={cls} viewBox={`0 0 ${mark.w} ${mark.h}`} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : 'true'}>
+  {!mono && (
+    <defs>
+      <linearGradient id={`${id}r`} x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#EE5A52" /><stop offset=".55" stop-color="#E5262C" /><stop offset="1" stop-color="#D91F28" /></linearGradient>
+      <linearGradient id={`${id}g`} x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#2A9A4A" /><stop offset="1" stop-color="#0F7A3E" /></linearGradient>
+    </defs>
+  )}
+  <path d={mark.red} fill={mono ? 'currentColor' : `url(#${id}r)`} />
+  <path d={mark.green} fill={mono ? 'currentColor' : `url(#${id}g)`} />
+</svg>

@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import EnquiryBand from '../components/EnquiryBand.astro';
+import Icon from '../components/Icon.astro';
+import NMark from '../components/NMark.astro';
+import { about, company, whyNirav, highlights } from '../data/site.js';
+import { counts, mains } from '../lib/catalog.js';
+---
+<Base title="About Us" description="Nirav Machines India — engineering workshop machinery since 1998. Founded by Vinaykant and Purnima Shah, serving Indian workshops from Vasai, Maharashtra.">
+  <PageHero title="Engineering your dreams with us" lead={about.intro} eyebrow="About Nirav Machines India" crumbs={[{ label: 'About' }]} image="/images/site/cat-machining" />
+
+  <section class="section">
+    <div class="container story">
+      <div class="story-side">
+        <p class="eyebrow">Our story</p>
+        <h2 class="h-1">A family business built on referrals</h2>
+        <div class="story-mark notch-card">
+          <NMark class="sm-mark" />
+          <span class="sm-year">Since {company.since}</span>
+        </div>
+      </div>
+      <div class="prose story-text">
+        {about.story.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container">
+      <div class="section-head split">
+        <div class="stack" style="--stack:1rem">
+          <p class="eyebrow">Our journey</p>
+          <h2 class="h-1">From one showroom<br />to a complete range</h2>
+        </div>
+        <p class="lead">Each step was driven by the same idea — bring dependable, modern engineering technology to Indian workshops.</p>
+      </div>
+      <ol class="timeline">
+        {about.timeline.map((t, i) => (
+          <li class="reveal" style={`--d:${i * 0.06}s`}>
+            <span class="tl-year">{t.year}</span>
+            <span class="tl-title">{t.title}</span>
+            <span class="tl-text">{t.text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="pillars">
+        {about.pillars.map((p, i) => (
+          <article class:list={['pillar', { first: i === 0 }]}>
+            <span class="pl-n mono">0{i + 1}</span>
+            <h3 class="h-2">{p.title}</h3>
+            <p>{p.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper">
+    <div class="container">
+      <div class="section-head split">
+        <div class="stack" style="--stack:1rem">
+          <p class="eyebrow">What we offer</p>
+          <h2 class="h-1">Why customers stay with us</h2>
+        </div>
+        <ul class="hl">{highlights.map((h) => <li><Icon name="check" /> {h}</li>)}</ul>
+      </div>
+      <div class="why3">
+        {whyNirav.map((w) => (
+          <article class="w3">
+            <span class="w3-ico"><Icon name={w.icon} /></span>
+            <h3 class="h-3">{w.title}</h3>
+            <p class="muted">{w.text}</p>
+          </article>
+        ))}
+      </div>
+      <dl class="nums">
+        <div><dt>Machines in our range</dt><dd>{counts.products}</dd></div>
+        <div><dt>Product categories</dt><dd>{mains.length}</dd></div>
+        <div><dt>Our brands</dt><dd>{company.brands.join(' · ')}</dd></div>
+        <div><dt>Regular exhibitor at</dt><dd>{company.expos.join(' · ')}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <EnquiryBand title="Visit our Vasai showroom" text={`See machines in person at ${company.address.lines.slice(0, 3).join(', ')}. Open ${company.hours[0].days.toLowerCase()}, ${company.hours[0].time}. Please call ahead so the right person is available.`} />
+</Base>
+
+<style>
+  .story { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 6rem); align-items: start; }
+  .story-side { display: grid; gap: 1.25rem; position: sticky; top: calc(var(--header-h) + 2rem); }
+  .story-mark { --notch-bg: var(--white); margin-top: 1rem; aspect-ratio: 1.3; background: var(--ink); display: grid; place-items: center; }
+  .sm-mark { width: 38%; }
+  .sm-year { position: absolute; left: 1.5rem; bottom: 1.25rem; color: var(--white); font-weight: 600; font-size: var(--fs-lg); letter-spacing: -0.03em; }
+  .story-text { font-size: 1.15rem; }
+  .story-text p:first-child { font-size: 1.35rem; color: var(--ink); font-weight: 500; letter-spacing: -0.02em; line-height: 1.5; }
+  .timeline { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line-dark); }
+  .timeline li { display: grid; gap: .6rem; align-content: start; padding: 2rem 1.5rem 0 0; position: relative; }
+  .timeline li::before { content: ''; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--white); }
+  .timeline li:nth-child(3)::before { background: var(--red); }
+  .tl-year { font-family: var(--mono); font-size: var(--fs-sm); color: var(--steel-2); }
+  .tl-title { font-size: var(--fs-lg); font-weight: 600; letter-spacing: -0.03em; }
+  .tl-text { font-size: var(--fs-sm); color: var(--steel-2); line-height: 1.6; }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .pillar { display: grid; gap: 1rem; align-content: start; padding: 2rem; border-radius: var(--r-lg); border: 1px solid var(--line); }
+  .pillar.first { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .pillar p { color: var(--steel); line-height: 1.7; }
+  .pillar.first p { color: var(--steel-2); }
+  .pl-n { color: var(--red); }
+  .hl { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 1.5rem; }
+  .hl li { display: flex; gap: .5rem; align-items: center; font-size: var(--fs-sm); }
+  .hl :global(svg) { width: 17px; height: 17px; color: var(--green-2); }
+  .why3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .w3 { display: grid; gap: .9rem; align-content: start; padding: 1.75rem; background: var(--white); border-radius: var(--r); }
+  .w3-ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--paper); }
+  .w3-ico :global(svg) { width: 22px; height: 22px; }
+  .nums { display: grid; grid-template-columns: repeat(4, 1fr); margin: 3rem 0 0; border-top: 1px solid var(--line); }
+  .nums div { display: flex; flex-direction: column-reverse; gap: .4rem; padding: 1.5rem 1.25rem 0 0; }
+  .nums dd { margin: 0; font-size: var(--fs-lg); font-weight: 600; letter-spacing: -0.03em; }
+  .nums dt { font-size: var(--fs-sm); color: var(--steel); }
+  @media (max-width: 1000px) {
+    .story { grid-template-columns: 1fr; } .story-side { position: static; } .story-mark { max-width: 420px; }
+    .timeline { grid-template-columns: 1fr 1fr; gap: 0 1rem; } .pillars, .why3 { grid-template-columns: 1fr; } .nums { grid-template-columns: 1fr 1fr; } .hl { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) { .timeline { grid-template-columns: 1fr; } }
+</style>

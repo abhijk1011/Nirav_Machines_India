@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 503 501" role="img" aria-label="Nirav Machines India">
+<defs><linearGradient id="nr" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#EE5A52"/><stop offset=".55" stop-color="#E5262C"/><stop offset="1" stop-color="#D91F28"/></linearGradient>
+<linearGradient id="ng" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#2A9A4A"/><stop offset="1" stop-color="#0F7A3E"/></linearGradient></defs>
+<path fill="url(#nr)" d="M3,0 L0,12 L0,498 L4,501 L214,501 L216,499 L216,276 L147,207 L144,214 L144,428 L142,430 L74,430 L72,428 L72,71 L123,70 L358,305 L360,292 L359,206 L153,1 Z"/><path fill="url(#ng)" d="M289,0 L288,70 L346,128 L349,134 L356,138 L359,137 L360,72 L362,70 L428,70 L430,72 L432,199 L431,426 L428,430 L380,430 L262,309 L258,310 L259,411 L352,501 L501,501 L503,499 L502,1 Z"/></svg>

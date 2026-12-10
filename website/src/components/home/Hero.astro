@@ -1,0 +1,171 @@
+---
+import Icon from '../Icon.astro';
+import NMark from '../NMark.astro';
+
+const slides = [
+  { key: 'hero-press-brake', label: 'Sheet metal', alt: 'Operator bending a steel sheet on a press brake' },
+  { key: 'hero-laser', label: 'Laser cutting', alt: 'Fibre laser head cutting steel with a shower of sparks' },
+  { key: 'hero-automation', label: 'Automation', alt: 'Robotic arms welding on a modern production line' },
+];
+const src = (k: string, w: number) => `/images/site/${k}-${w}.webp`;
+---
+<!-- Preloader: shown once per session; skipped for reduced motion -->
+<div class="preloader" data-preloader aria-hidden="true">
+  <div class="pl-row">
+    <span class="pl-word pl-left"><NMark class="pl-mark" />Nirav</span>
+    <span class="pl-gap"></span>
+    <span class="pl-word pl-right">Machines</span>
+  </div>
+  <span class="pl-sub">Engineering your dreams with us</span>
+</div>
+
+<section class="hero" data-hero aria-label="Introduction">
+  <div class="hero-media">
+    {slides.map((s, i) => (
+      <div class:list={['hero-slide', { active: i === 0 }]} data-slide>
+        <img
+          src={src(s.key, 1600)}
+          srcset={`${src(s.key, 960)} 960w, ${src(s.key, 1600)} 1600w, ${src(s.key, 2400)} 2400w`}
+          sizes="100vw" alt={s.alt} width="2400" height="1350"
+          loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async"
+        />
+      </div>
+    ))}
+  </div>
+  <canvas class="hero-sparks" data-sparks aria-hidden="true"></canvas>
+  <div class="hero-shade" aria-hidden="true"></div>
+
+  <div class="hero-lines" aria-hidden="true">
+    <span class="hairline" style="left:var(--gutter);right:var(--gutter);top:calc(var(--header-h) + 3.5rem);height:1px"></span>
+    <span class="hairline hl-v" style="top:calc(var(--header-h) + 3.5rem);bottom:0;width:1px"></span>
+    <span class="tick" style="left:calc(var(--gutter) - 5px);top:calc(var(--header-h) + 3.5rem - 5px)"></span>
+    <span class="tick" style="right:calc(var(--gutter) - 5px);top:calc(var(--header-h) + 3.5rem - 5px)"></span>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-meta hero-in" style="--d:.1s">
+      <span class="eyebrow">Since 1998 · Vasai, Maharashtra</span>
+      <span class="hero-count mono"><span data-hero-num>01</span> / 0{slides.length}</span>
+    </div>
+
+    <div class="hero-main">
+      <h1 class="hero-title">
+        <span class="hero-line hero-in" style="--d:.15s">Precision machines</span>
+        <span class="hero-line hero-in" style="--d:.25s">for every <em>workshop.</em></span>
+      </h1>
+      <div class="hero-side hero-in" style="--d:.4s">
+        <p>Sheet-metal, machining, laser, welding and pneumatic machinery — selected, installed and supported by one experienced team.</p>
+        <div class="hero-ctas">
+          <a href="/products/" class="btn btn-light"><span class="btn-label">Explore machines</span><span class="btn-dot"><Icon name="arrow-right" /></span></a>
+          <a href="/enquiry/" class="hero-quote">Request a quote <Icon name="arrow-ne" /></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-foot hero-in" style="--d:.55s">
+      <div class="hero-tabs" role="tablist" aria-label="Hero images">
+        {slides.map((s, i) => (
+          <button class:list={['hero-tab', { active: i === 0 }]} role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-tab={i}>
+            <span class="mono">0{i + 1}</span> {s.label}
+            <span class="hero-bar"><span></span></span>
+          </button>
+        ))}
+      </div>
+      <a href="#intro" class="hero-scroll" aria-label="Scroll to content"><Icon name="arrow-down" /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ---------------- preloader ---------------- */
+  .preloader { display: none; }
+  :global(html.intro) .preloader {
+    position: fixed; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; gap: 1.25rem;
+    background: var(--ink); color: var(--white);
+  }
+  .pl-row { display: flex; align-items: center; }
+  .pl-word { display: inline-flex; align-items: center; gap: .9rem; font-size: clamp(2rem, 1rem + 4vw, 4.5rem); font-weight: 700; letter-spacing: -0.05em; line-height: 1; opacity: 0; transform: translateY(30%); animation: pl-up .7s var(--ease) .1s forwards; }
+  .pl-right { animation-delay: .2s; }
+  .pl-mark { width: .9em; }
+  .pl-gap { display: block; width: 0; transition: width .7s var(--ease-io); }
+  .pl-sub { font-size: var(--fs-xs); letter-spacing: .2em; text-transform: uppercase; color: var(--steel-2); opacity: 0; animation: pl-fade .6s ease .45s forwards; }
+  @keyframes pl-up { to { opacity: 1; transform: none; } }
+  @keyframes pl-fade { to { opacity: 1; } }
+  :global(html.intro.pl-open) .pl-gap { width: clamp(150px, 22vw, 340px); }
+  :global(html.intro.pl-done) .preloader { opacity: 0; transition: opacity .5s ease .5s; pointer-events: none; }
+  :global(html.intro.pl-done) .pl-word { transition: transform 1s var(--ease-io), opacity .6s ease; opacity: 0; }
+  :global(html.intro.pl-done) .pl-left { transform: translateX(-40vw); }
+  :global(html.intro.pl-done) .pl-right { transform: translateX(40vw); }
+
+  :global(html.intro) .hero { z-index: 2; clip-path: inset(calc(50% - clamp(50px, 7vw, 105px)) 50% calc(50% - clamp(50px, 7vw, 105px)) 50% round 18px); }
+  :global(html.intro.pl-open) .hero { transition: clip-path .7s var(--ease-io); clip-path: inset(calc(50% - clamp(50px, 7vw, 105px)) calc(50% - clamp(75px, 11vw, 170px)) round 18px); }
+  :global(html.intro.pl-done) .hero { transition: clip-path 1.1s var(--ease-io); clip-path: inset(0 0 0 0 round 0); }
+  :global(html.intro:not(.pl-done)) .site-header { opacity: 0; }
+  :global(html.intro:not(.pl-done)) { overflow: hidden; }
+  :global(html.intro) .site-header { transition: opacity .6s ease .7s, transform .5s var(--ease); }
+  :global(html.intro:not(.pl-done)) .hero-in { opacity: 0; transform: translateY(24px); }
+  :global(html.intro) .hero-in { transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--d, 0s) + .7s); }
+
+  /* ---------------- hero ---------------- */
+  .hero { position: relative; min-height: max(640px, 100svh); color: var(--white); background: var(--ink); overflow: hidden; isolation: isolate; display: flex; }
+  .hero-media, .hero-slide, .hero-sparks, .hero-shade { position: absolute; inset: 0; }
+  .hero-media { z-index: -3; }
+  .hero-slide { opacity: 0; transition: opacity 1.4s var(--ease-io); }
+  .hero-slide.active { opacity: 1; }
+  .hero-slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); transition: transform 8s linear; }
+  .hero-slide.active img { transform: scale(1); }
+  .hero-sparks { z-index: -2; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; }
+  .hero-shade { z-index: -1; background:
+    linear-gradient(180deg, rgba(8,9,10,.7) 0%, rgba(8,9,10,.1) 28%, rgba(8,9,10,.15) 50%, rgba(8,9,10,.88) 100%),
+    linear-gradient(90deg, rgba(8,9,10,.55) 0%, transparent 55%); }
+  .hero-lines .hl-v { left: calc(50% + 2rem); }
+
+  .hero-inner { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(2rem, 1rem + 3vw, 3.5rem); padding-top: calc(var(--header-h) + 5rem); padding-bottom: 2rem; min-height: inherit; }
+  .hero-meta { position: absolute; top: calc(var(--header-h) + 4.5rem); left: var(--gutter); right: var(--gutter); display: flex; justify-content: space-between; align-items: center; }
+  .hero-meta .eyebrow { color: rgba(255,255,255,.8); }
+  .hero-count { color: rgba(255,255,255,.7); font-size: var(--fs-sm); }
+
+  .hero-main { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, .8fr); gap: 2rem 3rem; align-items: end; }
+  .hero-title { font-size: clamp(2.6rem, 1rem + 4.6vw, 5.9rem); font-weight: 600; letter-spacing: -0.055em; line-height: .95; }
+  @media (min-width: 900px) { .hero-line { white-space: nowrap; } }
+  .hero-line { display: block; }
+  .hero-title em { font-style: normal; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.85); }
+  .hero-side { display: grid; gap: 1.6rem; padding-bottom: .6rem; }
+  .hero-side p { font-size: var(--fs-md); color: rgba(255,255,255,.8); max-width: 42ch; line-height: 1.6; }
+  .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 1.75rem; }
+  .hero-quote { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; font-size: var(--fs-sm); border-bottom: 1px solid rgba(255,255,255,.4); padding-bottom: 3px; transition: border-color .2s; }
+  .hero-quote:hover { border-color: var(--white); }
+  .hero-quote :global(svg) { width: 16px; height: 16px; }
+
+  .hero-foot { display: flex; justify-content: space-between; align-items: end; gap: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.16); }
+  .hero-tabs { display: flex; gap: clamp(1rem, 3vw, 2.5rem); flex-wrap: wrap; }
+  .hero-tab { position: relative; display: inline-flex; align-items: center; gap: .55rem; padding-bottom: .9rem; font-size: var(--fs-sm); color: rgba(255,255,255,.55); transition: color .3s; min-width: 140px; }
+  .hero-tab .mono { font-size: .75rem; }
+  .hero-tab.active, .hero-tab:hover { color: var(--white); }
+  .hero-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255,255,255,.18); overflow: hidden; border-radius: 2px; }
+  .hero-bar span { position: absolute; inset: 0; background: var(--white); transform: scaleX(0); transform-origin: left; }
+  .hero-tab.active .hero-bar span { animation: bar var(--dur, 6.5s) linear forwards; }
+  .hero.paused .hero-tab.active .hero-bar span { animation-play-state: paused; }
+  @keyframes bar { to { transform: scaleX(1); } }
+  .hero-scroll { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); transition: background-color .3s, color .3s; flex: none; }
+  .hero-scroll:hover { background: var(--white); color: var(--ink); }
+  .hero-scroll :global(svg) { width: 20px; height: 20px; animation: nudge 2.4s var(--ease) infinite; }
+  @keyframes nudge { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(4px); } }
+
+  @media (max-width: 900px) {
+    .hero-main { grid-template-columns: 1fr; }
+    .hero-lines .hl-v { display: none; }
+    .hero-tab { min-width: 0; }
+    .hero-tab:not(.active) { font-size: 0; gap: 0; }
+    .hero-tab:not(.active) .mono { font-size: .75rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide img, .hero-slide.active img { transform: none; transition: none; }
+    .hero-scroll :global(svg) { animation: none; }
+  }
+</style>
+
+<script>
+  import { initHero } from '../../scripts/hero.js';
+  initHero();
+</script>

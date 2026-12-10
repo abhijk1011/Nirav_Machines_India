@@ -1,0 +1,86 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { company } from '../data/site.js';
+import { mains } from '../lib/catalog.js';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container">
+    <div class="f-top">
+      <div class="f-brand">
+        <Logo tagline />
+        <p class="f-blurb">Sheet-metal, machining, laser, welding and pneumatic machinery for Indian workshops — chosen, installed and supported by one team since 1998.</p>
+        <a href="/enquiry/" class="btn btn-red btn-sm"><span class="btn-label">Request a quote</span><span class="btn-dot"><Icon name="arrow-right" /></span></a>
+      </div>
+
+      <nav class="f-col" aria-label="Product categories">
+        <h2 class="f-h">Products</h2>
+        <ul>
+          {mains.map((m) => <li><a href={m.url}>{m.name}</a></li>)}
+          <li><a href="/products/">All machines</a></li>
+        </ul>
+      </nav>
+
+      <nav class="f-col" aria-label="Company">
+        <h2 class="f-h">Company</h2>
+        <ul>
+          <li><a href="/about/">About us</a></li>
+          <li><a href="/articles/">Articles &amp; guides</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/faq/">FAQs</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="f-col f-contact">
+        <h2 class="f-h">Get in touch</h2>
+        <ul>
+          {company.phones.map((p) => <li><a href={p.href}><Icon name="phone" /> {p.label}</a></li>)}
+          {company.emails.map((e) => <li><a href={`mailto:${e}`}><Icon name="mail" /> {e}</a></li>)}
+          <li><a href={company.address.map} target="_blank" rel="noopener"><Icon name="pin" /> <span>{company.address.lines.slice(0, 3).join(', ')}</span></a></li>
+          <li class="f-hours"><Icon name="clock" /> <span>{company.hours.map((h) => <span>{h.days}: {h.time}</span>)}</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="f-legal">
+      <span>© {year} {company.name}. All rights reserved.</span>
+      <span class="f-legal-links">
+        <a href="/privacy/">Privacy policy</a>
+        <a href="/faq/">Help</a>
+        <a href="#top" class="f-top-link">Back to top <Icon name="arrow-ne" /></a>
+      </span>
+    </div>
+  </div>
+  <div class="f-word" aria-hidden="true"><span>NIRAV</span></div>
+</footer>
+
+<style>
+  .footer { position: relative; background: var(--ink); color: var(--white); padding-top: clamp(4rem, 3rem + 4vw, 7rem); overflow: hidden; isolation: isolate; }
+  .footer::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(50% 60% at 100% 0%, rgba(255,255,255,.05), transparent 70%); }
+  .f-top { display: grid; gap: 3rem; grid-template-columns: 1.4fr .8fr .8fr 1.3fr; padding-bottom: 3.5rem; border-bottom: 1px solid var(--line-dark); }
+  .f-brand { display: grid; gap: 1.5rem; align-content: start; justify-items: start; }
+  .f-blurb { color: var(--steel-2); max-width: 36ch; font-size: var(--fs-sm); line-height: 1.7; }
+  .f-h { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--steel-2); margin-bottom: 1.2rem; }
+  .f-col ul { list-style: none; display: grid; gap: .7rem; }
+  .f-col a { color: rgba(255,255,255,.82); font-size: var(--fs-sm); transition: color .2s; }
+  .f-col a:hover { color: var(--white); }
+  .f-contact li, .f-contact a { display: flex; gap: .7rem; align-items: flex-start; color: rgba(255,255,255,.82); font-size: var(--fs-sm); line-height: 1.5; }
+  .f-contact :global(svg) { width: 17px; height: 17px; margin-top: 2px; color: var(--steel-2); flex: none; }
+  .f-hours > span { display: grid; }
+  .f-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: 1.6rem 0; font-size: var(--fs-xs); color: var(--steel-2); }
+  .f-legal-links { display: flex; gap: 1.5rem; }
+  .f-legal a:hover { color: var(--white); }
+  .f-top-link { display: inline-flex; gap: .3rem; align-items: center; }
+  .f-top-link :global(svg) { width: 14px; height: 14px; transform: rotate(-90deg) translateX(-1px); }
+  .f-word { display: flex; justify-content: center; line-height: .74; margin-top: .5rem; user-select: none; pointer-events: none; }
+  .f-word span {
+    font-size: clamp(6rem, 27vw, 26rem); font-weight: 800; letter-spacing: -0.06em;
+    background: linear-gradient(180deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.035) 70%, transparent 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    translate: 0 6%;
+  }
+  @media (max-width: 1000px) { .f-top { grid-template-columns: 1fr 1fr; } .f-brand, .f-contact { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .f-top { gap: 2.5rem 1.5rem; } .f-legal { flex-direction: column; } }
+</style>

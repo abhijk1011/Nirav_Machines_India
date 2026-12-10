@@ -1,0 +1,239 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import EnquiryBand from '../../components/EnquiryBand.astro';
+import Gallery from '../../components/product/Gallery.astro';
+import RichBlocks from '../../components/product/RichBlocks.astro';
+import SpecTable from '../../components/product/SpecTable.astro';
+import { products, breadcrumbsFor, leafOf, relatedTo, img, mainImage, productUrl, splitLead } from '../../lib/catalog.js';
+import { company } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const leaf = leafOf(p);
+const crumbs = [...breadcrumbsFor(p.path), { label: p.name }];
+const related = relatedTo(p, 4);
+
+const highlights = p.features.slice(0, 5);
+const featureLists = [p.features];
+const overview = [...p.keyFeatures, ...p.description];
+const hasOverview = overview.some((s) => s.items.some((it) => !(it.type === 'ul' && JSON.stringify(it.items) === JSON.stringify(p.features))));
+const hasSpecs = p.specTables.length > 0 || !!p.specNotes;
+const hasAcc = p.accessoriesStandard.length > 0 || p.accessoriesOptional.length > 0;
+const hasApps = p.applications.length > 0;
+const tabs = [
+  hasOverview && ['overview', 'Overview'],
+  hasSpecs && ['specifications', 'Specifications'],
+  hasAcc && ['accessories', 'Accessories'],
+  hasApps && ['applications', 'Applications'],
+].filter(Boolean) as [string, string][];
+
+const shownModels = p.models.slice(0, 10);
+const desc = (p.summary || `${p.name} from ${company.name}.`).slice(0, 155);
+const site = Astro.site!;
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.name,
+    description: p.summary,
+    image: p.images.map((k: string) => new URL(img(k, 1000), site).href),
+    category: leaf?.name,
+    url: new URL(productUrl(p), site).href,
+    ...(p.models.length ? { model: p.models.slice(0, 20).join(', ') } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ label: 'Home', href: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, ...(c.href ? { item: new URL(c.href, site).href } : {}) })),
+  },
+];
+const wa = `${company.whatsapp}?text=${encodeURIComponent(`Hello Nirav Machines, I'd like details and a quotation for: ${p.name}`)}`;
+---
+<Base title={p.name} description={desc} image={img(mainImage(p), 1000)} type="product" jsonld={jsonld}>
+  <section class="pp-top">
+    <div class="container">
+      <Breadcrumbs items={crumbs} light />
+      <div class="pp-grid">
+        <Gallery images={p.images} name={p.name} />
+        <div class="pp-info">
+          {leaf && <a href={leaf.url} class="chip">{leaf.name}</a>}
+          <h1 class="pp-title">{p.name}</h1>
+          {p.summary && <p class="pp-summary">{p.summary}</p>}
+
+          {highlights.length > 0 && (
+            <ul class="pp-hl">
+              {highlights.map((h: string) => { const [lead, rest] = splitLead(h); return <li><Icon name="check" /><span>{lead && <strong>{lead}: </strong>}{rest}</span></li>; })}
+            </ul>
+          )}
+
+          {shownModels.length > 0 && (
+            <div class="pp-models">
+              <span class="pp-label">Available models</span>
+              <div class="pp-chips">
+                {shownModels.map((m: string) => <span class="chip mono">{m}</span>)}
+                {p.models.length > shownModels.length && <a href="#specifications" class="chip">+{p.models.length - shownModels.length} more</a>}
+              </div>
+            </div>
+          )}
+
+          <div class="pp-cta">
+            <a href={`/enquiry/?product=${p.slug}`} class="btn btn-red"><span class="btn-label">Request a quote</span><span class="btn-dot"><Icon name="arrow-right" /></span></a>
+            <a href={company.phones[1].href} class="btn btn-ghost"><span class="btn-label"><span><Icon name="phone" class="ico-inline" /> Call us</span></span></a>
+            <a href={wa} class="btn btn-ghost" target="_blank" rel="noopener"><span class="btn-label"><span><Icon name="whatsapp" class="ico-inline" /> WhatsApp</span></span></a>
+          </div>
+
+          <ul class="pp-trust">
+            <li><Icon name="tool" /> Installation &amp; operator training</li>
+            <li><Icon name="shield" /> Quality-checked before dispatch</li>
+            <li><Icon name="truck" /> Supply across India</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {tabs.length > 1 && (
+    <nav class="pp-tabs" aria-label="Product sections" data-pp-tabs>
+      <div class="container">
+        <ul>{tabs.map(([id, label]) => <li><a href={`#${id}`} data-pp-tab={id}>{label}</a></li>)}</ul>
+      </div>
+    </nav>
+  )}
+
+  <div class="pp-body container">
+    {hasOverview && (
+      <section id="overview" class="pp-sec">
+        <h2 class="pp-h">Overview</h2>
+        <div class="pp-sec-body"><RichBlocks sections={overview} skipLists={featureLists} /></div>
+      </section>
+    )}
+
+    {hasSpecs && (
+      <section id="specifications" class="pp-sec">
+        <h2 class="pp-h">Specifications</h2>
+        <div class="pp-sec-body">
+          {p.specTables.map((rows: any, i: number) => <SpecTable rows={rows} caption={`${p.name} specifications${p.specTables.length > 1 ? ` (table ${i + 1})` : ''}`} />)}
+          {p.specNotes && <p class="pp-note"><strong>Note:</strong> {p.specNotes}</p>}
+          <p class="pp-note">Specifications may change with model and configuration. Please confirm the details for your order in the quotation.</p>
+        </div>
+      </section>
+    )}
+
+    {hasAcc && (
+      <section id="accessories" class="pp-sec">
+        <h2 class="pp-h">Accessories</h2>
+        <div class="pp-sec-body acc-grid">
+          {p.accessoriesStandard.length > 0 && (
+            <div class="acc-card">
+              <h3 class="h-3">Standard</h3>
+              <ul>{p.accessoriesStandard.map((a: string) => <li><Icon name="check" />{a}</li>)}</ul>
+            </div>
+          )}
+          {p.accessoriesOptional.length > 0 && (
+            <div class="acc-card opt">
+              <h3 class="h-3">Optional</h3>
+              <ul>{p.accessoriesOptional.map((a: string) => <li><Icon name="plus" />{a}</li>)}</ul>
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+
+    {hasApps && (
+      <section id="applications" class="pp-sec">
+        <h2 class="pp-h">Applications</h2>
+        <div class="pp-sec-body">
+          <ul class="apps">{p.applications.map((a: string) => <li>{a}</li>)}</ul>
+        </div>
+      </section>
+    )}
+  </div>
+
+  <EnquiryBand title={`Get a quotation for the ${p.name}`} text="Tell us the model or the job you need it for. We'll confirm the right configuration, accessories and delivery schedule." product={p.slug} />
+
+  {related.length > 0 && (
+    <section class="section-sm pp-related">
+      <div class="container">
+        <div class="rel-head">
+          <h2 class="h-2">Related machines</h2>
+          {leaf && <a href={leaf.url} class="text-link">View all {leaf.name.toLowerCase()} <Icon name="arrow-right" /></a>}
+        </div>
+        <div class="p-grid">{related.map((r) => <ProductCard product={r} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .pp-top { background: var(--paper); padding: calc(var(--header-h) + 2.5rem) 0 clamp(3rem, 2rem + 3vw, 5rem); }
+  .pp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 5rem); align-items: start; }
+  .pp-info { display: grid; gap: 1.5rem; justify-items: start; padding-top: .5rem; }
+  .pp-title { font-size: var(--fs-2xl); letter-spacing: -0.045em; line-height: 1.02; }
+  .pp-summary { font-size: var(--fs-md); color: #3a3f45; line-height: 1.65; max-width: 60ch; }
+  .pp-hl { list-style: none; display: grid; gap: .65rem; width: 100%; padding: 1.25rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .pp-hl li { display: flex; gap: .7rem; font-size: var(--fs-sm); line-height: 1.55; color: #2f3439; }
+  .pp-hl :global(svg) { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--green-2); }
+  .pp-models { display: grid; gap: .7rem; }
+  .pp-label { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--steel); }
+  .pp-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .pp-chips .chip { background: var(--white); }
+  .pp-cta { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .pp-cta :global(.ico-inline) { width: 17px; height: 17px; display: inline-block; vertical-align: -3px; margin-right: .35rem; }
+  .pp-trust { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; font-size: var(--fs-xs); color: var(--steel); }
+  .pp-trust li { display: inline-flex; align-items: center; gap: .45rem; }
+  .pp-trust :global(svg) { width: 16px; height: 16px; }
+
+  .pp-tabs { position: sticky; top: calc(var(--header-h) + 4px); transition: top .5s var(--ease); z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  :global(html.hdr-hidden) .pp-tabs { top: 0; }
+  .pp-tabs ul { list-style: none; display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; }
+  .pp-tabs a { display: inline-flex; align-items: center; height: 60px; padding: 0 1.1rem; font-size: var(--fs-sm); font-weight: 600; color: var(--steel); border-bottom: 2px solid transparent; white-space: nowrap; transition: color .2s, border-color .2s; }
+  .pp-tabs a:hover { color: var(--ink); }
+  .pp-tabs a.on { color: var(--ink); border-color: var(--red); }
+
+  .pp-body { display: grid; }
+  .pp-sec { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 2rem 4rem; padding-block: clamp(3rem, 2rem + 3vw, 5rem); border-bottom: 1px solid var(--line); scroll-margin-top: 80px; }
+  .pp-sec:last-child { border-bottom: 0; }
+  .pp-h { font-size: var(--fs-xl); position: sticky; top: 90px; align-self: start; }
+  .pp-sec-body { display: grid; gap: 1.5rem; min-width: 0; }
+  .pp-note { font-size: var(--fs-sm); color: var(--steel); }
+  .acc-grid { grid-template-columns: 1fr 1fr; }
+  .acc-card { border: 1px solid var(--line); border-radius: var(--r); padding: 1.5rem; display: grid; gap: 1rem; align-content: start; }
+  .acc-card.opt { background: var(--paper); border-color: transparent; }
+  .acc-card ul { list-style: none; display: grid; gap: .6rem; }
+  .acc-card li { display: flex; gap: .6rem; font-size: var(--fs-sm); }
+  .acc-card :global(svg) { width: 17px; height: 17px; flex: none; margin-top: 2px; color: var(--steel); }
+  .apps { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .apps li { padding: .55rem 1rem; border-radius: var(--r-pill); background: var(--paper); font-size: var(--fs-sm); }
+  .pp-related { background: var(--paper); }
+  .rel-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+
+  @media (max-width: 1000px) {
+    .pp-grid { grid-template-columns: 1fr; }
+    .pp-sec { grid-template-columns: 1fr; }
+    .pp-h { position: static; }
+    .acc-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector('[data-pp-tabs]');
+  if (nav) {
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('[data-pp-tab]')];
+    const secs = links.map((a) => document.getElementById(a.dataset.ppTab!)!);
+    let ticking = false;
+    const spy = () => {
+      ticking = false;
+      const line = innerHeight * 0.35;
+      let k = 0;
+      secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= line) k = i; });
+      links.forEach((a, i) => a.classList.toggle('on', i === k));
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+    spy();
+  }
+</script>

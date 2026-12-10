@@ -1,0 +1,18 @@
+# Old WordPress URLs -> new site
+/product-category/all-products/general/*  /products/  301
+/product-category/all-products/pneumatics/*  /products/pneumatics/  301
+/product-category/all-products/welding/*  /products/welding/  301
+/product-category/all-products/machining/*  /products/machining/  301
+/product-category/all-products/sheet-metal/*  /products/sheet-metal/  301
+/product/automatic-pitch-control-tapping-machine-19mm-copy/  /product/pitch-control-tapping-machines-dm-series/  301
+/product/motorside-slip-rolling-machine/  /product/motorised-slip-rolling-machine/  301
+/product/mechanical-theess-roller-rolling-machine/  /product/mechanical-three-roller-rolling-machine/  301
+/product/laser-making-machine/  /product/laser-marking-machine/  301
+/product/hydraulic-cnc-guilotine-shearing-machine/  /product/hydraulic-cnc-guillotine-shearing-machine/  301
+/product/cnc-lathe-ck6130sck6136sck6140s/  /product/cnc-lathe-ck6130s-ck6136s-ck6140s/  301
+/shop/*  /products/  301
+/product-category/*  /products/  301
+/about-us/  /about/  301
+/contact-us/  /contact/  301
+/pneumatic-accessories/  /products/pneumatics/pneumatic-accessories/  301
+/privacy-policy/  /privacy/  301

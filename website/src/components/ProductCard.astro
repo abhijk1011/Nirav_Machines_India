@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import { img, srcset, mainImage, leafOf, blurb, productUrl } from '../lib/catalog.js';
+interface Props { product: any; showText?: boolean; eager?: boolean }
+const { product: p, showText = true, eager = false } = Astro.props;
+const leaf = leafOf(p);
+const key = mainImage(p);
+const nModels = p.models.length;
+---
+<article class="p-card" data-cats={p.path.join(' ')} data-name={`${p.name} ${p.models.join(' ')}`.toLowerCase()}>
+  <div class="p-card-media">
+    <img src={img(key, 600)} srcset={srcset(key)} sizes="(min-width: 1200px) 300px, (min-width: 640px) 45vw, 92vw" alt={p.name} width="600" height="600" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  </div>
+  <div class="p-card-body">
+    {leaf && <span class="p-card-cat">{leaf.name}</span>}
+    <h3 class="p-card-title"><a href={productUrl(p)}>{p.name}</a></h3>
+    {showText && p.summary && <p class="p-card-text">{blurb(p, 110)}</p>}
+    <div class="p-card-foot">
+      <span>{nModels > 1 ? `${nModels} models` : nModels === 1 ? '1 model' : 'Enquire for details'}</span>
+      <span class="go" aria-hidden="true"><Icon name="arrow-right" /></span>
+    </div>
+  </div>
+</article>

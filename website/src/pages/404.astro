@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { mains } from '../lib/catalog.js';
+---
+<Base title="Page Not Found" description="The page you are looking for could not be found." noindex>
+  <section class="nf">
+    <div class="container nf-inner">
+      <span class="nf-code mono">Error 404</span>
+      <h1 class="h-display">This page has<br />moved or no longer exists.</h1>
+      <p class="lead">Our website has been rebuilt. Try searching for the machine you need, or pick a category below.</p>
+      <div class="nf-cta">
+        <button class="btn btn-light" data-search-open><span class="btn-label">Search machines</span><span class="btn-dot"><Icon name="search" /></span></button>
+        <a href="/" class="text-link">Go to home <Icon name="arrow-right" /></a>
+      </div>
+      <div class="nf-cats">{mains.map((m) => <a href={m.url} class="chip dark-chip">{m.name}</a>)}</div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 92vh; display: grid; align-items: center; background: var(--ink); color: var(--white); padding: calc(var(--header-h) + 3rem) 0 4rem; }
+  .nf-inner { display: grid; gap: 1.5rem; justify-items: start; }
+  .nf-code { color: var(--red); }
+  .nf-cta { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .nf-cats { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+</style>

@@ -1,0 +1,120 @@
+---
+import Icon from '../Icon.astro';
+import mark from '../../data/n-mark.json';
+import { featureSlides } from '../../data/site.js';
+// Point inside the N's strokes that the zoom centres on (fraction of the mark's box).
+const FX = 0.5984, FY = 0.3992;
+---
+<section class="reveal-sec" data-nreveal style={`--fx:${FX};--fy:${FY};--ar:${mark.w / mark.h}`} aria-label="Why workshops choose Nirav">
+  <div class="rv-sticky">
+    <div class="rv-stage">
+      <!-- slides (masked by the N while revealing) -->
+      <div class="rv-slides" data-rv-mask>
+        {featureSlides.map((s, i) => (
+          <div class:list={['rv-slide', { on: i === 0 }]} data-rv-slide>
+            <img src={s.image} srcset={`${s.image.replace('-1600', '-960')} 960w, ${s.image} 1600w, ${s.image.replace('-1600', '-2400')} 2400w`} sizes="100vw" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+          </div>
+        ))}
+        <div class="rv-shade"></div>
+      </div>
+
+      <!-- outline of the N that grows with the mask -->
+      <svg class="rv-outline" data-rv-outline viewBox={`0 0 ${mark.w} ${mark.h}`} aria-hidden="true">
+        <defs>
+          <linearGradient id="rvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85" /><stop offset="1" stop-color="#fff" stop-opacity=".25" /></linearGradient>
+        </defs>
+        <path d={mark.red} fill="none" stroke="url(#rvg)" stroke-width="2" vector-effect="non-scaling-stroke" />
+        <path d={mark.green} fill="none" stroke="url(#rvg)" stroke-width="2" vector-effect="non-scaling-stroke" />
+      </svg>
+
+      <p class="rv-intro" data-rv-intro>Built to perform.<br /><span>Backed by people.</span></p>
+
+      <!-- slider UI, shown once the reveal completes -->
+      <div class="rv-ui container" data-rv-ui>
+        <div class="rv-top">
+          <span class="eyebrow">Why Nirav</span>
+          <div class="rv-dots" role="tablist" aria-label="Highlights">
+            {featureSlides.map((_, i) => (
+              <button class:list={['rv-dot', { on: i === 0 }]} role="tab" aria-selected={i === 0 ? 'true' : 'false'} aria-label={`Highlight ${i + 1}`} data-rv-dot={i}>{i + 1}</button>
+            ))}
+          </div>
+        </div>
+        <div class="rv-bottom">
+          <div class="rv-copy" aria-live="polite">
+            {featureSlides.map((s, i) => (
+              <div class:list={['rv-text', { on: i === 0 }]} data-rv-text hidden={i !== 0}>
+                <h2 class="rv-title">{s.title}</h2>
+                <p>{s.text}</p>
+                <a href={s.href} class="btn btn-light btn-sm"><span class="btn-label">Learn more</span><span class="btn-dot"><Icon name="arrow-right" /></span></a>
+              </div>
+            ))}
+          </div>
+          <div class="rv-thumbs">
+            {featureSlides.map((s, i) => (
+              <button class:list={['rv-thumb', { on: i === 0 }]} data-rv-thumb={i} aria-label={s.title}>
+                <img src={s.thumb} alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <span class="rv-prog"><span></span></span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .reveal-sec { position: relative; height: 260vh; background: var(--ink); color: var(--white); }
+  .rv-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .rv-stage { position: relative; height: 100%; }
+  .rv-slides { position: absolute; inset: 0; -webkit-mask-image: url(/images/brand/n-mask.svg); mask-image: url(/images/brand/n-mask.svg); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: var(--mw) var(--mh); mask-size: var(--mw) var(--mh); -webkit-mask-position: var(--mx) var(--my); mask-position: var(--mx) var(--my); }
+  .reveal-sec.done .rv-slides { -webkit-mask-image: none; mask-image: none; }
+  .rv-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s var(--ease-io); }
+  .rv-slide.on { opacity: 1; }
+  .rv-slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--zoom, 1.15)); }
+  .rv-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,9,10,.55), rgba(8,9,10,.05) 35%, rgba(8,9,10,.2) 55%, rgba(8,9,10,.9)); opacity: var(--ui, 0); }
+  .rv-outline { position: absolute; left: 0; top: 0; width: var(--mw); height: var(--mh); transform: translate(var(--mx), var(--my)); opacity: var(--ol, 1); pointer-events: none; overflow: visible; }
+  .rv-intro { position: absolute; left: 50%; bottom: 12vh; transform: translateX(-50%); text-align: center; font-size: clamp(1.3rem, 1rem + 1vw, 2rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; opacity: var(--io, 1); white-space: nowrap; }
+  .rv-intro span { color: var(--steel); }
+
+  .rv-ui { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding-top: calc(var(--header-h) + 2rem); padding-bottom: 2.5rem; opacity: var(--ui, 0); visibility: hidden; }
+  .reveal-sec.done .rv-ui { visibility: visible; }
+  .rv-top { display: flex; justify-content: space-between; align-items: center; }
+  .rv-top .eyebrow { color: rgba(255,255,255,.85); }
+  .rv-dots { display: flex; gap: .4rem; }
+  .rv-dot { width: 40px; height: 40px; border-radius: 50%; font-family: var(--mono); font-size: .8rem; color: rgba(255,255,255,.6); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); transition: background-color .3s, color .3s; }
+  .rv-dot.on, .rv-dot:hover { background: var(--white); color: var(--ink); }
+  .rv-bottom { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: end; }
+  .rv-copy { display: grid; }
+  .rv-text { grid-area: 1 / 1; display: grid; gap: 1.1rem; justify-items: start; max-width: 620px; animation: rvt .8s var(--ease); }
+  @keyframes rvt { from { opacity: 0; transform: translateY(14px); } }
+  .rv-title { font-size: var(--fs-3xl); letter-spacing: -0.05em; line-height: .98; }
+  .rv-text p { color: rgba(255,255,255,.8); font-size: var(--fs-md); max-width: 46ch; }
+  .rv-thumbs { display: flex; gap: .75rem; }
+  .rv-thumb { position: relative; width: clamp(110px, 11vw, 170px); aspect-ratio: 1.5; border-radius: 12px; overflow: hidden; opacity: .55; transition: opacity .3s; }
+  .rv-thumb.on, .rv-thumb:hover { opacity: 1; }
+  .rv-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .rv-prog { position: absolute; left: 8px; right: 8px; bottom: 8px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.3); overflow: hidden; }
+  .rv-prog span { position: absolute; inset: 0; background: var(--white); transform: scaleX(0); transform-origin: left; }
+  .rv-thumb.on .rv-prog span { animation: rvbar 6s linear forwards; }
+  .reveal-sec:not(.playing) .rv-thumb.on .rv-prog span { animation-play-state: paused; }
+  @keyframes rvbar { to { transform: scaleX(1); } }
+
+  @media (max-width: 760px) {
+    .reveal-sec { height: 220vh; }
+    .rv-bottom { grid-template-columns: 1fr; }
+    .rv-thumbs { display: none; }
+  }
+  /* No scroll-driven effect for reduced motion: show the slider straight away. */
+  :global(html.reduced) .reveal-sec, :global(html.no-js) .reveal-sec { height: auto; }
+  :global(html.reduced) .rv-sticky, :global(html.no-js) .rv-sticky { position: relative; height: 100svh; min-height: 560px; }
+  :global(html.reduced) .rv-slides, :global(html.no-js) .rv-slides { -webkit-mask-image: none; mask-image: none; }
+  :global(html.reduced) .rv-outline, :global(html.reduced) .rv-intro, :global(html.no-js) .rv-outline, :global(html.no-js) .rv-intro { display: none; }
+  :global(html.reduced) .rv-ui, :global(html.no-js) .rv-ui, :global(html.reduced) .rv-shade, :global(html.no-js) .rv-shade { --ui: 1; visibility: visible; }
+  :global(html.reduced) .rv-slide img { transform: none; }
+</style>
+
+<script>
+  import { initNReveal } from '../../scripts/nreveal.js';
+  initNReveal();
+</script>

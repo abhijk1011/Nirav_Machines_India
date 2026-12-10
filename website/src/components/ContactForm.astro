@@ -1,0 +1,76 @@
+---
+// Netlify Forms: the static HTML is detected at deploy time; submissions appear in the Netlify dashboard.
+import Icon from './Icon.astro';
+import { mains } from '../lib/catalog.js';
+interface Props { name?: 'contact' | 'enquiry'; product?: boolean; compact?: boolean; submit?: string }
+const { name = 'contact', product = false, compact = false, submit = 'Send message' } = Astro.props;
+const id = (f: string) => `${name}-${f}`;
+---
+<form name={name} method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field" class="cform" data-form>
+  <input type="hidden" name="form-name" value={name} />
+  <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+  <div class="form-grid two">
+    {product && (
+      <div class="field full">
+        <label for={id('product')}>Machine of interest</label>
+        <input class="input" id={id('product')} name="product" type="text" placeholder="e.g. CNC Press Brake, 100 T × 3200 mm" data-product-field />
+      </div>
+    )}
+    <div class="field">
+      <label for={id('name')}>Full name <span class="req">*</span></label>
+      <input class="input" id={id('name')} name="name" type="text" autocomplete="name" required />
+    </div>
+    <div class="field">
+      <label for={id('phone')}>Phone / WhatsApp <span class="req">*</span></label>
+      <input class="input" id={id('phone')} name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+()\-\s]{8,}" required />
+    </div>
+    <div class="field">
+      <label for={id('email')}>Email</label>
+      <input class="input" id={id('email')} name="email" type="email" autocomplete="email" />
+    </div>
+    <div class="field">
+      <label for={id('company')}>Company</label>
+      <input class="input" id={id('company')} name="company" type="text" autocomplete="organization" />
+    </div>
+    <div class="field">
+      <label for={id('city')}>City</label>
+      <input class="input" id={id('city')} name="city" type="text" autocomplete="address-level2" />
+    </div>
+    {!product && (
+      <div class="field">
+        <label for={id('category')}>Interested in</label>
+        <select class="input" id={id('category')} name="category">
+          <option value="">Select a category</option>
+          {mains.map((m) => <option>{m.name}</option>)}
+          <option>Spares &amp; service</option>
+          <option>Something else</option>
+        </select>
+      </div>
+    )}
+    {product && (
+      <div class="field">
+        <label for={id('qty')}>Quantity</label>
+        <input class="input" id={id('qty')} name="quantity" type="number" min="1" value="1" />
+      </div>
+    )}
+    <div class="field full">
+      <label for={id('message')}>{product ? 'Your requirement' : 'Message'}</label>
+      <textarea class="input" id={id('message')} name="message" rows={compact ? 3 : 5} placeholder={product ? 'Material, thickness or job size, production volume, any special requirements…' : 'How can we help?'}></textarea>
+    </div>
+    <label class="check full">
+      <input type="checkbox" name="consent" value="yes" required />
+      <span>I agree to be contacted about my enquiry. See our <a href="/privacy/" style="text-decoration:underline">privacy policy</a>.</span>
+    </label>
+    <div class="full form-actions">
+      <button type="submit" class="btn btn-red"><span class="btn-label">{submit}</span><span class="btn-dot"><Icon name="arrow-right" /></span></button>
+      <span class="form-note">We usually reply within one working day.</span>
+    </div>
+  </div>
+</form>
+
+<style>
+  .cform { position: relative; }
+  .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: .5rem; }
+  .form-note { font-size: var(--fs-xs); color: var(--steel); }
+</style>

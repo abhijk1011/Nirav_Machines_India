@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import EnquiryBand from '../../components/EnquiryBand.astro';
+import Icon from '../../components/Icon.astro';
+import { products, mains, counts } from '../../lib/catalog.js';
+const sorted = [...products].sort((a, b) => mains.findIndex((m) => m.slug === a.path[0]) - mains.findIndex((m) => m.slug === b.path[0]) || a.path.join('/').localeCompare(b.path.join('/')) || a.name.localeCompare(b.name));
+---
+<Base title="All Machines" description={`Browse all ${counts.products} machines from Nirav Machines India — power presses, press brakes, shears, lathes, milling, drilling, laser, welding and compressors.`}>
+  <PageHero title="All machines" lead={`${counts.products} machines across ${counts.mains} categories. Search by name or model number, or filter by category.`} crumbs={[{ label: 'Products' }]} eyebrow="Product catalogue" />
+
+  <section class="section-sm catalog" data-catalog>
+    <div class="container">
+      <div class="cat-tools">
+        <label class="cat-search">
+          <Icon name="search" />
+          <span class="sr-only">Search machines</span>
+          <input type="search" placeholder="Search by machine name or model…" data-cat-q autocomplete="off" />
+        </label>
+        <div class="cat-filters" role="group" aria-label="Filter by category">
+          <button class="chip-btn on" data-cat-f="">All <span>{counts.products}</span></button>
+          {mains.map((m) => <button class="chip-btn" data-cat-f={m.slug}>{m.name} <span>{m.products.length}</span></button>)}
+        </div>
+      </div>
+      <p class="cat-status" aria-live="polite" data-cat-status>Showing all {counts.products} machines</p>
+      <div class="p-grid" data-cat-grid>
+        {sorted.map((p, i) => <ProductCard product={p} eager={i < 4} />)}
+      </div>
+      <div class="cat-empty" data-cat-empty hidden>
+        <h2 class="h-3">No machines match your search</h2>
+        <p class="muted">Try a different word or model number — or <a href="/enquiry/" style="text-decoration:underline">send us your requirement</a>; we may still be able to supply it.</p>
+      </div>
+    </div>
+  </section>
+  <EnquiryBand />
+</Base>
+
+<style>
+  .cat-tools { display: grid; gap: 1.25rem; margin-bottom: 1.5rem; }
+  .cat-search { display: flex; align-items: center; gap: .75rem; height: 60px; padding: 0 1.25rem; border-radius: var(--r-pill); background: var(--paper); border: 1px solid var(--line); max-width: 640px; transition: border-color .2s, background-color .2s; }
+  .cat-search:focus-within { border-color: var(--ink); background: var(--white); }
+  .cat-search :global(svg) { width: 20px; height: 20px; color: var(--steel); }
+  .cat-search input { flex: 1; border: 0; outline: 0; background: none; font-size: 1.05rem; height: 100%; }
+  .cat-filters { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chip-btn { display: inline-flex; align-items: center; gap: .45rem; height: 40px; padding: 0 1rem; border-radius: var(--r-pill); border: 1px solid var(--line); font-size: var(--fs-sm); font-weight: 600; transition: background-color .2s, color .2s, border-color .2s; }
+  .chip-btn span { font-family: var(--mono); font-size: .72rem; color: var(--steel); }
+  .chip-btn:hover { border-color: var(--ink); }
+  .chip-btn.on { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .chip-btn.on span { color: var(--steel-2); }
+  .cat-status { font-size: var(--fs-sm); color: var(--steel); margin-bottom: 1.25rem; }
+  .cat-empty { padding: 3rem 0; display: grid; gap: .5rem; }
+</style>
+
+<script>
+  import { initFilter } from '../../scripts/filter.js';
+  initFilter();
+</script>

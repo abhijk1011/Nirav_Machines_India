@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+interface Props { name: string; href: string; image: string; meta: string }
+const { name, href, image, meta } = Astro.props;
+---
+<a href={href} class="tile">
+  <span class="tile-img"><img src={image} alt="" width="360" height="360" loading="lazy" decoding="async" /></span>
+  <span class="tile-body">
+    <span class="tile-name">{name}</span>
+    <span class="tile-count">{meta}</span>
+  </span>
+  <span class="tile-go"><Icon name="arrow-ne" /></span>
+</a>
+<style>
+  .tile { position: relative; display: flex; flex-direction: column; background: var(--white); border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); transition: box-shadow .4s var(--ease), transform .4s var(--ease), border-color .3s; }
+  .tile:hover { box-shadow: var(--shadow); transform: translateY(-3px); border-color: transparent; }
+  .tile-img { aspect-ratio: 1.25; overflow: hidden; background: #eeeeec; }
+  .tile-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+  .tile:hover .tile-img img { transform: scale(1.05); }
+  .tile-body { display: grid; gap: .2rem; padding: 1rem 3.5rem 1.1rem 1.1rem; }
+  .tile-name { font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+  .tile-count { font-size: var(--fs-xs); color: var(--steel); }
+  .tile-go { position: absolute; right: .9rem; bottom: 1rem; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); transition: background-color .3s, color .3s; }
+  .tile-go :global(svg) { width: 15px; height: 15px; transition: transform .45s var(--ease); }
+  .tile:hover .tile-go { background: var(--red); color: var(--white); }
+  .tile:hover .tile-go :global(svg) { transform: rotate(45deg); }
+  @media (max-width: 560px) {
+    .tile-body { padding: .8rem 2.6rem .9rem .85rem; }
+    .tile-name { font-size: .92rem; }
+    .tile-go { width: 28px; height: 28px; right: .6rem; bottom: .8rem; }
+  }
+</style>

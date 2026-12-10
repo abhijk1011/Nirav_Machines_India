@@ -1,0 +1,83 @@
+---
+import Icon from '../Icon.astro';
+import { img, srcset, imgKind } from '../../lib/catalog.js';
+interface Props { images: string[]; name: string }
+const { images, name } = Astro.props;
+---
+<div class="gal" data-gallery>
+  <button class="gal-main" data-gal-open aria-label="Enlarge image">
+    {images.map((k, i) => (
+      <img class:list={['gal-img', { on: i === 0 }]} data-gal-img src={img(k, 1000)} srcset={srcset(k)} sizes="(min-width: 1000px) 50vw, 92vw" alt={`${name}${i ? ` — view ${i + 1}` : ''}`} width="1000" height="1000" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
+    ))}
+    <span class="gal-zoom"><Icon name="plus" /></span>
+    {images.length > 1 && <span class="gal-count mono"><span data-gal-num>1</span> / {images.length}</span>}
+  </button>
+  {images.length > 1 && (
+    <div class="gal-thumbs" role="tablist" aria-label="Product images">
+      {images.map((k, i) => (
+        <button class:list={['gal-thumb', { on: i === 0 }]} role="tab" aria-selected={i === 0 ? 'true' : 'false'} aria-label={`Image ${i + 1}${imgKind(k) === 'drawing' ? ' (drawing)' : ''}`} data-gal-thumb={i}>
+          <img src={img(k, 360)} alt="" width="360" height="360" loading="lazy" decoding="async" />
+          {imgKind(k) === 'drawing' && <span class="gal-tag">Drawing</span>}
+        </button>
+      ))}
+    </div>
+  )}
+  <dialog class="gal-dlg" data-gal-dlg aria-label={`${name} — enlarged image`}>
+    <img data-gal-big alt={name} />
+    <button class="gal-x" data-gal-close aria-label="Close"><Icon name="close" /></button>
+    {images.length > 1 && <>
+      <button class="gal-arrow prev" data-gal-prev aria-label="Previous image"><Icon name="arrow-left" /></button>
+      <button class="gal-arrow next" data-gal-next aria-label="Next image"><Icon name="arrow-right" /></button>
+    </>}
+  </dialog>
+</div>
+
+<style>
+  .gal { display: grid; gap: .9rem; position: sticky; top: calc(var(--header-h) + 1.5rem); }
+  .gal-main { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-lg); overflow: hidden; background: linear-gradient(180deg, #f6f6f4, #e8e9ea); cursor: zoom-in; }
+  .gal-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s var(--ease); }
+  .gal-img.on { opacity: 1; }
+  .gal-zoom { position: absolute; right: 1rem; top: 1rem; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--white); box-shadow: var(--shadow-sm); transition: transform .4s var(--ease); }
+  .gal-zoom :global(svg) { width: 18px; height: 18px; }
+  .gal-main:hover .gal-zoom { transform: scale(1.08); }
+  .gal-count { position: absolute; left: 1rem; bottom: 1rem; font-size: .75rem; padding: .3rem .6rem; border-radius: var(--r-pill); background: rgba(255,255,255,.85); }
+  .gal-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: .6rem; }
+  .gal-thumb { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); opacity: .7; transition: opacity .25s, box-shadow .25s; }
+  .gal-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .gal-thumb.on, .gal-thumb:hover { opacity: 1; outline: 2px solid var(--ink); outline-offset: -2px; }
+  .gal-tag { position: absolute; left: 4px; bottom: 4px; font-size: .6rem; font-weight: 600; padding: 1px 5px; border-radius: 4px; background: var(--ink); color: var(--white); }
+  .gal-dlg { width: min(94vw, 1100px); max-height: 92vh; padding: 0; border: 0; border-radius: var(--r-lg); background: linear-gradient(180deg, #f6f6f4, #e8e9ea); overflow: hidden; }
+  .gal-dlg::backdrop { background: rgba(6,7,8,.8); backdrop-filter: blur(4px); }
+  .gal-dlg img { width: 100%; max-height: 92vh; object-fit: contain; }
+  .gal-x { position: absolute; top: 1rem; right: 1rem; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: var(--white); }
+  .gal-x :global(svg), .gal-arrow :global(svg) { width: 20px; height: 20px; }
+  .gal-arrow { position: absolute; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--white); box-shadow: var(--shadow); }
+  .gal-arrow.prev { left: 1rem; } .gal-arrow.next { right: 1rem; }
+  @media (max-width: 1000px) { .gal { position: relative; top: 0; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((g) => {
+    const imgs = [...g.querySelectorAll<HTMLImageElement>('[data-gal-img]')];
+    const thumbs = [...g.querySelectorAll<HTMLButtonElement>('[data-gal-thumb]')];
+    const num = g.querySelector('[data-gal-num]');
+    const dlg = g.querySelector<HTMLDialogElement>('[data-gal-dlg]')!;
+    const big = g.querySelector<HTMLImageElement>('[data-gal-big]')!;
+    let i = 0;
+    const set = (n: number) => {
+      i = (n + imgs.length) % imgs.length;
+      imgs.forEach((im, k) => im.classList.toggle('on', k === i));
+      thumbs.forEach((t, k) => { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', String(k === i)); });
+      if (num) num.textContent = String(i + 1);
+      if (imgs[i].loading === 'lazy') imgs[i].loading = 'eager';
+      big.src = imgs[i].src;
+    };
+    thumbs.forEach((t, k) => t.addEventListener('click', () => set(k)));
+    g.querySelector('[data-gal-open]')!.addEventListener('click', () => { big.src = imgs[i].src; dlg.showModal(); });
+    g.querySelector('[data-gal-close]')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    g.querySelector('[data-gal-prev]')?.addEventListener('click', () => set(i - 1));
+    g.querySelector('[data-gal-next]')?.addEventListener('click', () => set(i + 1));
+    dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') set(i - 1); if (e.key === 'ArrowRight') set(i + 1); });
+  });
+</script>
