@@ -212,17 +212,17 @@ TREE = [
         ("power-presses", "Power Presses", "Mechanical, pneumatic, hydraulic and high-speed presses for blanking, punching, forming and progressive-die work.", []),
         ("press-brakes", "Press Brakes", "Hydraulic, NC, CNC and servo-electric press brakes for accurate, repeatable bending of sheet and plate.", [
             ("imported-press-brakes", "Imported Press Brakes", "CNC, NC and servo-electric press brakes with modern controls and back-gauges."),
-            ("indian-press-brakes", "Indian Press Brakes", "Robust Indian-built hydraulic press brakes in a wide range of tonnages and lengths."),
+            ("indian-press-brakes", "Indian Press Brakes", "Strong Indian-made hydraulic press brakes in many tonnages and bending lengths."),
         ]),
         ("shearing-machines", "Shearing Machines", "Pedal, mechanical, hydraulic, swing-beam and CNC guillotine shears for clean, straight cuts in mild and stainless steel.", []),
         ("coil-handling-systems", "Coil Handling Systems", "Decoilers, straighteners, feeders and cut-to-length lines that keep coil-fed press lines running smoothly.", [
-            ("decoiler-straighteners", "Decoiler & Straighteners", "Space-saving combined uncoiling and straightening units for press feeding."),
-            ("decoilers", "Decoilers", "Motorised single and twin decoilers / re-coilers for steady coil pay-off."),
-            ("straighteners", "Straighteners", "Precision straighteners that remove coil set before feeding."),
+            ("decoiler-straighteners", "Decoiler & Straighteners", "Space-saving machines that uncoil and straighten strip in one unit, ready for the press."),
+            ("decoilers", "Decoilers", "Motorised decoilers and recoilers that unwind or rewind coil smoothly."),
+            ("straighteners", "Straighteners", "Straighteners that take the curve out of coiled strip before it goes into the press."),
             ("feeders", "Feeders", "Pneumatic, servo and roller feeders for accurate, high-speed strip feeding."),
-            ("zigzag-feeders", "Zig-Zag Feeders", "Servo zig-zag feeders that improve material utilisation in blanking."),
+            ("zigzag-feeders", "Zigzag Feeders", "Servo feeders that move the strip in a zigzag path, so less material is wasted in blanking."),
             ("cut-to-length-lines", "Cut-to-Length Lines", "Complete lines that uncoil, level and cut sheet to length."),
-            ("heavy-duty-coil-handlers", "Heavy Duty Coil Handlers", "3-in-1 decoiler-straightener-feeders for heavier and wider coil."),
+            ("heavy-duty-coil-handlers", "Heavy Duty Coil Handlers", "3-in-1 machines that decoil, straighten and feed heavier and wider coils."),
         ]),
         ("plate-bending", "Plate Bending Machines", "Three-roll and pyramid plate-bending rolls, hand-operated and hydraulic, for cylinders, cones and arcs.", []),
         ("roll-folding-machines", "Roll Folding & Rolling", "Slip-rolling and beading machines for forming, rolling and reinforcing sheet metal.", [
@@ -233,7 +233,7 @@ TREE = [
         ("profile-bending", "Profile & Section Bending", "Hydraulic and electric section-bending machines for pipes, angles, flats and profiles.", []),
         ("ironworkers", "Ironworkers", "Multi-station ironworkers that punch, shear, notch and cut sections on one machine.", []),
         ("hand-presses", "Fly Presses", "Single-body, double-body and steel-body fly presses for light punching and pressing.", []),
-        ("combination-machines", "Combination Machines", "Folding, pan & box brakes, foot shears and 3-in-1 shear-brake-roll machines for compact workshops.", []),
+        ("combination-machines", "Combination Machines", "Folding machines, pan & box brakes, foot shears and 3-in-1 shear-brake-roll machines for small workshops.", []),
         ("busbar-machines", "Busbar Machines", "Portable and heavy-duty busbar processors that cut, punch and bend copper and aluminium bars.", []),
     ]),
     ("machining", "Machining", "Lathes, milling, drilling, tapping, grinding and sawing machines for tool rooms, maintenance shops and production lines.", [
@@ -246,14 +246,14 @@ TREE = [
         ]),
         ("milling-machines", "Milling Machines", "All-geared, knee-type, turret and universal milling machines for precise milling, drilling and boring.", [
             ("all-geared-milling-machines", "All Geared Milling Machines", "All-geared universal and vertical milling machines."),
-            ("knee-milling-machines", "Knee Milling Machines", "Vertical knee-type milling machines for versatile tool-room work."),
-            ("mechanical-milling-machines", "Mechanical Milling Machines", "Robust mechanical vertical milling machines."),
+            ("knee-milling-machines", "Knee Milling Machines", "Knee-type milling machines, vertical and universal, for tool-room and production work."),
+            ("mechanical-milling-machines", "Mechanical Milling Machines", "Sturdy vertical milling machines with a mechanical drive."),
             ("turret-milling-machines", "Turret Milling Machines", "Turret milling machines with swivelling heads for flexible machining."),
         ]),
         ("radial-drilling-machines", "Radial Drilling Machines", "Cone-pulley, all-geared and hydraulic radial drills for large and heavy components.", [
             ("all-geared-radial-drills", "All Geared Radial Drills", "All-geared precision radial drilling machines."),
             ("cone-pulley-radial-drills", "Cone Pulley Radial Drills", "Fine-feed cone-pulley radial drilling machines."),
-            ("imported-radial-drills", "Imported All Geared Radial Drills", "Hydraulic radial drills with hydraulic clamping and power feed."),
+            ("imported-radial-drills", "Imported All Geared Radial Drills", "Imported all-geared radial drills, from compact models to large hydraulic machines with power feed."),
         ]),
         ("drilling-machines", "Drilling Machines", "Pillar, gear-head and drill-cum-milling machines for everyday drilling and tapping.", []),
         ("tapping-machines", "Tapping Machines", "Manual, pitch-control and servo-electric tapping machines for fast, accurate threads.", [
@@ -269,7 +269,7 @@ TREE = [
             ("hydraulic-surface-grinders", "Hydraulic Surface Grinders", "Hydraulic surface grinders with automatic table and cross feed."),
             ("manual-surface-grinders", "Manual Surface Grinders", "Manual surface grinders for tool rooms and precision shops."),
         ]),
-        ("centerless-grinders", "Centerless Grinders", "Centerless grinding machines for high-volume cylindrical grinding.", []),
+        ("centerless-grinders", "Centerless Grinders", "Centerless grinding machines for fast, high-volume grinding of round parts.", []),
         ("cylindrical-grinders", "Cylindrical Grinders", "Universal cylindrical grinding machines for precise outside and inside diameters.", []),
         ("hacksaw-machines", "Hacksaw Machines", "Hydraulic-control power hacksaws for economical bar cutting.", []),
         ("shaping-machines", "Shaping Machines", "Cone-pulley drive shaping machines for flat surfaces, slots and keyways.", []),
@@ -380,7 +380,7 @@ ACCESSORIES = [
     {"slug": "compressed-air-filters", "name": "Compressed Air Filters",
      "summary": "Line filters and replacement elements that remove dust, water and oil from compressed air before it reaches your tools.",
      "images": ["2025_12_pneumatic-accessories-filters-1", "2025_12_pneumatic-accessories-filters-2"],
-     "features": ["Removes particles, moisture and oil aerosols", "Protects valves, cylinders and air tools", "Replacement elements available", "Multiple sizes and flow ratings"]},
+     "features": ["Removes dust, water and oil mist", "Protects valves, cylinders and air tools", "Replacement elements available", "Multiple sizes and flow ratings"]},
     {"slug": "frl-units", "name": "FRL Units (Filter-Regulator-Lubricator)",
      "summary": "Filter, regulator and lubricator assemblies that deliver clean, steady, lubricated air at the point of use.",
      "images": ["2025_12_pneumatic-accessories-frl-units-1", "2025_12_pneumatic-accessories-frl-units-2"],
@@ -505,6 +505,12 @@ for a in ACCESSORIES:
         "applications": [], "accessoriesStandard": [], "accessoriesOptional": [], "models": [], "specTables": [], "specNotes": "",
         "images": a["images"], "updated": "2025-12-01", "accessory": True,
     })
+
+# Plain-English copy (product-copy.md) and spec-table corrections (spec_fixes.py).
+# Runs before sorting, categories and redirects, because it can rename a machine or move it.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import copyedit  # noqa: E402
+copyedit.apply(products)
 
 products.sort(key=lambda x: x["name"].lower())
 for pr in products:

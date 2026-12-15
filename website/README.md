@@ -23,6 +23,9 @@ npm run preview   # serves dist/
 | --- | --- |
 | Company details, phone numbers, nav, top products, testimonials, FAQs, About copy | `src/data/site.js` |
 | Products and categories (generated, don't hand-edit) | `src/data/catalog.json` |
+| Machine page text: names, summaries, overview, features, accessories, applications | `scripts/product-copy.md` |
+| Corrections to each machine's specification table | `scripts/spec_fixes.py` |
+| Category names and descriptions | `TREE` in `scripts/build_data.py` |
 | Articles and blog posts (Markdown) | `src/content/articles/`, `src/content/blog/` |
 | Design tokens, buttons, cards, forms | `src/styles/global.css` |
 | Home page sections | `src/components/home/` |
@@ -55,6 +58,10 @@ The catalogue is generated from the crawl of the old site in `content-inventory/
 python3 website/scripts/build_data.py
 ```
 
+The build then applies the edited machine text in `scripts/product-copy.md` and the table corrections in `scripts/spec_fixes.py` (through `scripts/copyedit.py`, which also tidies units and spelling in every table). To change what a machine page says, edit `product-copy.md` and run the command again. Do not edit `catalog.json` by hand: the next build overwrites it. Giving a machine a new `slug:` in `product-copy.md` adds a 301 redirect from its old address.
+
+`content-inventory/spec-review.md` lists what was changed and the specification values the team should confirm with suppliers.
+
 `scripts/process_images.py` (background removal, studio backdrop, sizing) and `scripts/process_site_photos.py` (upscaling, colour grading, cropping) produced the images; they need Python with Pillow, OpenCV and rembg.
 
 ## Before launch: placeholders to replace
@@ -62,4 +69,4 @@ python3 website/scripts/build_data.py
 - **Testimonials** in `src/data/site.js` are labelled samples. Replace them with real customer quotes and remove the "Sample review" badge in `src/components/home/Testimonials.astro`.
 - **Privacy policy** (`src/pages/privacy.astro`) is a template and needs legal review.
 - **Logo:** the mark was traced from the favicon. A vector original (SVG/AI/EPS) from the brand would be sharper.
-- Specifications are as published on the old site ("as stated by the manufacturer"). Check them with the team.
+- Specifications are as published on the old site ("as stated by the manufacturer"), with clear errors corrected. Check the open items in `content-inventory/spec-review.md` with the team.

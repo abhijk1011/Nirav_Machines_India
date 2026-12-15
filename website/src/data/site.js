@@ -43,14 +43,14 @@ export const nav = [
 
 // Home page: "hot products" for the layered carousel.
 export const hotProducts = [
-  { slug: 'cnc-servo-electric-press-brake', display: 'SERVO BRAKE', line: 'CNC servo-electric press brake — fast, quiet, precise bending with low running costs.' },
-  { slug: 'nirav-c-type-power-press', display: 'POWER PRESS', line: 'Nirav C-type power press with an all-steel, rib-braced frame for blanking, piercing and forming.' },
-  { slug: 'hydraulic-cnc-guillotine-shearing-machine', display: 'GUILLOTINE', line: 'Hydraulic CNC guillotine shear with adjustable blade gap and cutting angle for clean, square cuts with minimum distortion.' },
-  { slug: 'laser-cutting-machine', display: 'FIBRE LASER', line: '1 – 3 kW fibre laser cutting for fast, precise profiles in MS, SS, brass, aluminium and copper.' },
-  { slug: 'universal-lathe-machine', display: 'GH LATHE', line: 'GH-series precision gap-bed lathes with hardened, ground bedways and an 80 mm spindle bore.' },
-  { slug: 'ncf-servo-roll-feeder', display: 'SERVO FEEDER', line: 'NCF servo roll feeder — closed-loop, multi-stage strip feeding for accurate press lines.' },
-  { slug: 'screw-air-compressor', display: 'SCREW AIR', line: 'PC-series screw air compressors — energy-efficient, quiet (60–72 dB) and built for continuous duty.' },
-  { slug: 'hydraulic-ironworker-machine', display: 'IRONWORKER', line: 'Dual-cylinder hydraulic ironworker — punch, shear, notch and cut sections on one machine, 60 to 165 tons.' },
+  { slug: 'cnc-servo-electric-press-brake', display: 'SERVO BRAKE', line: 'CNC servo-electric press brake — fast, quiet, energy-saving bending with no hydraulic oil.' },
+  { slug: 'nirav-c-type-power-press', display: 'POWER PRESS', line: 'Nirav C-type power press with a strong steel frame for blanking, piercing and forming, 3 to 200 ton.' },
+  { slug: 'hydraulic-cnc-guillotine-shearing-machine', display: 'GUILLOTINE', line: 'Hydraulic CNC guillotine shear with adjustable blade gap and cutting angle for clean, straight cuts up to 20 mm thick.' },
+  { slug: 'laser-cutting-machine', display: 'FIBER LASER', line: '500 W to 3 kW fiber laser cutting for MS, SS, brass, aluminium, copper and titanium, 0.5–16 mm thick.' },
+  { slug: 'universal-lathe-machine', display: 'GH LATHE', line: 'GH-series heavy-duty gap-bed lathes with hardened, ground bed ways and an 80 mm spindle bore.' },
+  { slug: 'ncf-servo-roll-feeder', display: 'SERVO FEEDER', line: 'NCF servo roll feeder — closed-loop servo control feeds strip into the press, accurate to ±0.03 mm.' },
+  { slug: 'screw-air-compressor', display: 'SCREW AIR', line: 'PC-series screw air compressors, 10 to 350 HP — energy-efficient, quiet (about 60–70 dB) and low maintenance.' },
+  { slug: 'hydraulic-ironworker-machine', display: 'IRONWORKER', line: 'Double-cylinder hydraulic ironworker — punch, shear and notch on one machine, 60 to 165 ton.' },
 ];
 
 // Shown with a visible "sample" label until real customer reviews are supplied.

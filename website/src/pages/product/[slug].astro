@@ -19,9 +19,17 @@ const crumbs = [...breadcrumbsFor(p.path), { label: p.name }];
 const related = relatedTo(p, 4);
 
 const highlights = p.features.slice(0, 5);
-const featureLists = [p.features];
-const overview = [...p.keyFeatures, ...p.description];
-const hasOverview = overview.some((s) => s.items.some((it) => !(it.type === 'ul' && JSON.stringify(it.items) === JSON.stringify(p.features))));
+// The first five features show next to the photo; any others are listed in the Overview as "More features".
+const moreFeatures = p.features.slice(5);
+const isFeatureList = (it: any) => it.type === 'ul' && JSON.stringify(it.items) === JSON.stringify(p.features);
+const overview = [...p.keyFeatures, ...p.description]
+  .map((s: any) => s.items.some(isFeatureList)
+    ? { heading: moreFeatures.length ? 'More features' : s.heading,
+        items: s.items.flatMap((it: any) => isFeatureList(it) ? (moreFeatures.length ? [{ type: 'ul', items: moreFeatures }] : []) : [it]) }
+    : s)
+  .filter((s: any) => s.items.length > 0);
+const featureLists: string[][] = [];
+const hasOverview = overview.length > 0;
 const hasSpecs = p.specTables.length > 0 || !!p.specNotes;
 const hasAcc = p.accessoriesStandard.length > 0 || p.accessoriesOptional.length > 0;
 const hasApps = p.applications.length > 0;
