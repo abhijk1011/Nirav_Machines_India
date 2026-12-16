@@ -95,7 +95,9 @@ To change a value:
   - A "motor stand" row was removed from the pillar page.
   - 3′ / 34′ / 44′ were read as inches (3″, 34″, 44″).
   - The Ungeared press page listed a standard accessory that belongs to another machine. It was removed.
-- **Pedal Shearing Machine.** Check: a second table and a V-notch row seemed to belong to the V Notching machine, so they were removed.
+- **Pedal Shearing Machine.**
+  - Fixed: the 40″ model's bed length said 1181 mm (44″). 44″ is 1118 mm, so two digits had been swapped.
+  - Check: a second table and a V-notch row seemed to belong to the V Notching machine, so they were removed.
 - **V Notching Pedal Shearing Machine.**
   - Check: "Size of machine 6″ × 6″ × 9.5″" (kept as it was).
   - Check: a standard accessory copied from another page was removed.
@@ -130,7 +132,8 @@ To change a value:
   - Check: KGS1024 uses a 200 × 25 × 32 (or 31.75) mm wheel at 2850 rpm, unusual next to the KGS1224.
 - **Surface Grinder KGS1640 / KGS1632.** Check: vertical handwheel is 0.001 mm per graduation on KGS1640 but 0.01 mm on KGS1632.
 - **Lathe Machine GH1440K.** Check: inch feed conversions.
-- **Lathe Machine C0636A.** Check: "3-5/8″" next to 95 mm (95 mm is 3-3/4″).
+- **Lathe Machine C0636A / C0636D Metal Bench Lathe.** Check: both show 95 mm, but with different inch values (3-5/8″ on one, 3-9/16″ on the other). Neither matches: 95 mm is 3-3/4″. Is the mm or the inch value right?
+- **Light Duty SKL Lathe.** Fixed: SKL-1 distance between centres said 29″ (705 mm). 29″ is 737 mm. The models go up in 9″ (229 mm) steps (737, 965, 1194 mm), so 705 was a typing error.
 - **Metal Turning Machine.** Check:
   - Inch feeds were dropped (they did not match the mm values).
   - The number of weights does not match the number of models.

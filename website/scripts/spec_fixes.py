@@ -1166,6 +1166,8 @@ def gh1440k(p):
 def skl(p):
     p["specTables"][0][0]["cells"][0]["t"] = "Model"
     each_cell(p, lambda t: re.sub(r"\((\d{2,4})\)$", r"(\1 mm)", t))
+    # 29″ = 737 mm; the sizes go up in 9″ (229 mm) steps: 737, 965, 1194 mm. The old page said 705.
+    each_cell(p, lambda t: t.replace("(705 mm)", "(737 mm)") if t.startswith("29") else t)
     each_cell(p, lambda t: t.replace("’", "′ ").replace("′ ″", "′").replace("′  ", "′ "))
     edit(p, {"Ø 1” x 6 TPI": "Ø1″ × 6 TPI", "M.5 to 6": "0.5–6 mm pitch", "2 TPI to 24 TPI": "2–24 TPI",
              "25 to 730 RPM": "25–730 rpm", "40 to 950 RPM": "40–950 rpm", "3 PH – 1 HP": "1 HP, 3-phase"})
@@ -1475,6 +1477,7 @@ def pedal_shear(p):
     del p["specTables"][1:]  # the 6″ × 6″ × 9.5″ row is the V-notching machine, which has its own page
     p["specTables"][0][0] = table("H Cutting length | Bed length | Bed width | Max. thickness (mild steel) | "
                                   "Blade size (mm) | Floor to top of bed | Weight")[0]
+    edit(p, {"1181mm 44″": "1118mm 44″"})  # 44″ = 1118 mm; the old page swapped two digits
     each_cell(p, lambda t: re.sub(r"^(\d+)mm (\d+″)$", r"\1 mm (\2)", t))
 
 
