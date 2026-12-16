@@ -13,7 +13,7 @@ npm run preview   # serves dist/
 
 `netlify.toml` sits at the **repository root** and already sets the base folder (`website`), the build command, Node 22, cache headers and security headers. Connect the repository in Netlify and keep the defaults.
 
-- **Demo / preview:** `SITE_NOINDEX = "true"` in `netlify.toml` adds `noindex, nofollow` to every page, so the demo doesn't compete with the live site in search results. **Delete that line when the site goes live** on niravmachinesindia.com.
+- **Search engines:** the site is open to search engines. Every page's canonical link points to https://niravmachinesindia.com (`site` in `astro.config.mjs`). For a private preview build, add `SITE_NOINDEX = "true"` under `[build.environment]` in `netlify.toml`: it adds `noindex, nofollow` to every page.
 - **Forms:** the contact, enquiry and "Let's connect" forms are Netlify Forms (`data-netlify="true"`, with a honeypot field). Submissions appear under *Forms* in the Netlify dashboard; set up e-mail notifications there.
 - **Old URLs:** `public/_redirects` sends the old site's category and product URLs to their new pages.
 
@@ -64,9 +64,10 @@ The build then applies the edited machine text in `scripts/product-copy.md` and 
 
 `scripts/process_images.py` (background removal, studio backdrop, sizing) and `scripts/process_site_photos.py` (upscaling, colour grading, cropping) produced the images; they need Python with Pillow, OpenCV and rembg.
 
-## Before launch: placeholders to replace
+## Still to do
 
-- **Testimonials** in `src/data/site.js` are labelled samples. Replace them with real customer quotes and remove the "Sample review" badge in `src/components/home/Testimonials.astro`.
-- **Privacy policy** (`src/pages/privacy.astro`) is a template and needs legal review.
+- **Testimonials:** the reviews in `src/data/site.js` are samples (`sample: true`), so the home page leaves the section out. Add real customer quotes (with their permission) without `sample` and the section appears.
+- **Privacy policy** (`src/pages/privacy.astro`) was written for this site but has not had a legal review.
+- **Domain:** point niravmachinesindia.com at the Netlify site (Netlify: Domain management) when you are ready to replace the old WordPress site.
 - **Logo:** the mark was traced from the favicon. A vector original (SVG/AI/EPS) from the brand would be sharper.
 - Specifications are as published on the old site ("as stated by the manufacturer"), with clear errors corrected. Check the open items in `content-inventory/spec-review.md` with the team.

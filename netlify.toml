@@ -5,8 +5,7 @@
 
 [build.environment]
   NODE_VERSION = "22"
-  # Demo/preview: keep search engines out. Remove this line when the site goes live.
-  SITE_NOINDEX = "true"
+  # For a private preview, add SITE_NOINDEX = "true" here to keep search engines out.
 
 [[headers]]
   for = "/images/*"

@@ -2,8 +2,11 @@
 import Icon from '../Icon.astro';
 import NMark from '../NMark.astro';
 import { testimonials } from '../../data/site.js';
-const n = testimonials.length;
+// Only real customer reviews are shown; the section is left out until there is at least one.
+const items = testimonials.filter((t) => !t.sample);
+const n = items.length;
 ---
+{n > 0 && (
 <section class="section testi" aria-labelledby="testi-title" data-testi>
   <div class="container testi-grid">
     <div class="testi-side">
@@ -20,9 +23,8 @@ const n = testimonials.length;
     <div class="testi-card notch-card reveal" style="--d:.1s">
       <span class="notch"><span class="circle-btn" aria-hidden="true"><Icon name="quote" /></span></span>
       <NMark class="testi-mark" mono />
-      <span class="badge-sample">Sample review — replace with a real customer quote</span>
       <div class="testi-slides" aria-live="polite">
-        {testimonials.map((t, i) => (
+        {items.map((t, i) => (
           <figure class:list={['testi-item', { on: i === 0 }]} data-t-item hidden={i !== 0}>
             <blockquote>“{t.quote}”</blockquote>
             <figcaption>
@@ -35,6 +37,7 @@ const n = testimonials.length;
     </div>
   </div>
 </section>
+)}
 
 <style>
   .testi-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 6rem); align-items: center; }
@@ -44,7 +47,6 @@ const n = testimonials.length;
   .testi-card { --notch-bg: var(--white); --n: 76px; background: var(--green); color: var(--white); padding: clamp(1.75rem, 1rem + 3vw, 3.5rem); min-height: 420px; display: flex; flex-direction: column; gap: 2rem; }
   .testi-card .notch :global(.circle-btn) { background: var(--paper); color: var(--green); }
   .testi-mark { position: absolute; right: -50px; bottom: -70px; width: 330px; color: rgba(255,255,255,.06); z-index: -1; }
-  .badge-sample { align-self: flex-start; }
   .testi-slides { display: grid; margin-top: auto; }
   .testi-item { grid-area: 1 / 1; margin: 0; display: grid; gap: 2.5rem; animation: tin .7s var(--ease); }
   @keyframes tin { from { opacity: 0; transform: translateX(16px); } }
@@ -54,7 +56,6 @@ const n = testimonials.length;
   .testi-item figcaption span span { opacity: .75; }
   .avatar { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,.14); }
   .avatar :global(svg) { width: 22px; height: 22px; }
-  .testi-card .badge-sample { margin-right: 4.75rem; }
   @media (max-width: 900px) { .testi-grid { grid-template-columns: 1fr; } }
 </style>
 

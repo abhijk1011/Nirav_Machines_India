@@ -53,27 +53,32 @@ export const hotProducts = [
   { slug: 'hydraulic-ironworker-machine', display: 'IRONWORKER', line: 'Double-cylinder hydraulic ironworker — punch, shear and notch on one machine, 60 to 165 ton.' },
 ];
 
-// Shown with a visible "sample" label until real customer reviews are supplied.
+// Customer reviews for the home page. Entries marked `sample: true` are not shown on the site.
+// Add real quotes (with the customer's permission) without `sample`, and the section appears.
 export const testimonials = [
   {
     quote: 'Our C-type power press has run two shifts a day since installation. The team helped us choose the right tonnage and were on site quickly for commissioning.',
     name: 'Workshop owner',
     role: 'Sheet-metal components, Vasai',
+    sample: true,
   },
   {
     quote: 'We bought a hydraulic shear and a press brake together. Nirav sized both machines around our 3 mm jobs, so we did not overspend on capacity we would never use.',
     name: 'Production head',
     role: 'Fabrication unit, Bhiwandi',
+    sample: true,
   },
   {
     quote: 'Clear advice on geared versus CNC lathes for our tool room, a straightforward quotation, and spares support whenever we have needed it.',
     name: 'Tool-room manager',
     role: 'Precision engineering, Pune',
+    sample: true,
   },
   {
     quote: 'The servo feeder and straightener were matched to our existing press line. Setup was smooth and material wastage dropped noticeably.',
     name: 'Plant engineer',
     role: 'Stamping unit, Thane',
+    sample: true,
   },
 ];
 
